@@ -64,6 +64,9 @@ extensions = [
 	# "rst2pdf.pdfbuilder",
 ]
 
+# Prefix the section labels with the document name, because sections in different documents can have the same title
+autosectionlabel_prefix_document = True
+
 napoleon_google_docstring = False
 napoleon_numpy_docstring = True
 

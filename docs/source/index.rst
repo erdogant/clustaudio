@@ -107,6 +107,7 @@ Contents
   :caption: Documentation
 
   clustaudio.clustaudio
+  sponsor
 
 
 

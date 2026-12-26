@@ -10,20 +10,39 @@ The clustering approaches can be set to *agglomerative*, *kmeans*, *dbscan* and 
     * DBindex
     * Derivative method
 
-Let's load an audio dataset and see how the different methods detect the optimal number of clusters.
+Let's load the example recordings and see how the different methods detect the optimal number of clusters.
+The examples are 28 recordings of air traffic control, sirens, drilling, barking dogs, gunshots, knocking, and splashing water.
+These are too few files for a cluster evaluation, and therefore each recording is first cut into at most ten clips of half a second.
 
 .. code:: python
 
-    from clustaudio import clustaudio
+    import os
+    import numpy as np
+    import soundfile as sf
+    from clustaudio import Clustaudio
     
     # Initialize with MFCC features
-    cl = clustaudio(method='mfcc', sr=22050)
+    cl = Clustaudio(method='mfcc', sr=22050)
     
-    # Load audio files
-    pathnames = cl.import_example(data='music')
+    # Load the example recordings (run this in the root of the clustaudio repository)
+    recordings = cl.import_example(data='various', n=100) + cl.import_example(data='atc', n=100)
+    
+    # Cut the recordings into clips of half a second, and leave out the silent clips
+    os.makedirs('clips', exist_ok=True)
+    pathnames = []
+    n = 22050 // 2
+    for recording in recordings:
+        audio = cl.audioread(recording)
+        clips = [audio[i:i + n] for i in range(0, len(audio) - n + 1, n)]
+        clips = [clip for clip in clips if np.sqrt(np.mean(clip**2)) > 0.01][:10]
+        for i, clip in enumerate(clips):
+            pathnames.append('clips/%s_%02d.wav' % (os.path.basename(recording)[:-4], i))
+            sf.write(pathnames[-1], clip, 22050)
     
     # Or use your own audio collection
     # pathnames = '/path/to/audio/files/'
+
+The figures on this page are created with these clips by the script ``docs/make_figures.py``. The t-SNE coordinates differ slightly between runs.
 
 
 Silhouette
@@ -46,11 +65,14 @@ The silhouette can be calculated with any distance metric, such as the Euclidean
     # Plot the cluster evaluation
     cl.clusteval.plot()
     
-    # Scatter plot (will show waveforms if zoomed)
-    cl.scatter(zoom=3)
+    # Scatter plot of the t-SNE coordinates
+    cl.clusteval.scatter(cl.results['xycoord'], s=150)
+    
+    # Silhouette score of each audio file
+    cl.clusteval.plot_silhouette(cl.results['xycoord'])
     
     # Dendrogram
-    cl.dendrogram()
+    cl.clusteval.dendrogram()
 
 
 .. |figCE0| image:: ../figs/audio_clusters.png
@@ -66,6 +88,7 @@ The silhouette can be calculated with any distance metric, such as the Euclidean
 
 The silhouette plot shows the optimal number of clusters for the given audio data. The best cluster count is where the majority of clusters are above the average silhouette scores and does not widely fluctuate in the size of the silhouette plots. 
 Note that the cluster evaluation is performed on the high-dimensional feature space (MFCC or spectral features). For illustration purposes, the 2D t-SNE space is shown and coloured on the detected cluster-labels.
+Four clusters are detected in the example clips. Cluster 1 contains almost only air traffic control, and cluster 0 contains all clips of the sirens and drilling.
 
 
 .. |figCE1| image:: ../figs/audio_silhouette_detail.png
@@ -128,13 +151,16 @@ The lower the value, the tighter the clusters and the separation between cluster
     # After the fit_transform you can directly try some other approaches for clustering 
     # without doing the preprocessing steps.
     # Cluster differently using directly the extracted features.
-    results = cl.cluster(cluster='agglomerative', evaluate='dbindex')
+    labels = cl.cluster(cluster='agglomerative', evaluate='dbindex')
 
+    # Plot the cluster evaluation
+    cl.clusteval.plot()
+    
     # Scatter
-    cl.scatter()
+    cl.clusteval.scatter(cl.results['xycoord'], s=150)
     
     # Dendrogram with cluster evaluation
-    cl.dendrogram()
+    cl.clusteval.dendrogram()
 
 
 .. |figCE4| image:: ../figs/dbindex_audio.png
@@ -192,13 +218,16 @@ DBSCAN is particularly useful for audio clustering when:
 .. code:: python
 
     # Feature extraction and cluster evaluation on the low-dimensional space
-    results = cl.cluster(evaluate='silhouette', cluster='dbscan', cluster_space='low')
+    labels = cl.cluster(evaluate='silhouette', cluster='dbscan', cluster_space='low')
+    
+    # Plot the cluster evaluation
+    cl.clusteval.plot()
     
     # Scatter
-    cl.scatter()
+    cl.clusteval.scatter(cl.results['xycoord'], s=150)
     
-    # Dendrogram with cluster evaluation
-    cl.dendrogram()
+    # Silhouette score of each audio file
+    cl.clusteval.plot_silhouette(cl.results['xycoord'])
 
 
 .. |figCE7| image:: ../figs/dbscan_audio.png

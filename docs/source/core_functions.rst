@@ -175,6 +175,11 @@ This is particularly useful for:
 	print(f"Found {len(np.unique(results['labels']))} speaker clusters")
 
 
+.. figure:: ../figs/voice_segments.png
+   :align: center
+
+   Voice segments that are detected in an air traffic control recording with the energy method.
+
 Examples can be found here: :func:`clustaudio.clustaudio.clustaudio.extract_voice_segments`
 
 
@@ -216,6 +221,11 @@ Unlike VAD which only detects voice, this function extracts both the signal and 
 	print(f"Average SNR improvement: {np.mean(separated['snr_db']):.2f} dB")
 
 
+.. figure:: ../figs/separation.png
+   :align: center
+
+   An air traffic control recording that is separated into foreground and background, plotted with ``cl.plot_separation()``.
+
 Examples can be found here: :func:`clustaudio.clustaudio.clustaudio.separate_foreground_background`
 
 
@@ -253,6 +263,11 @@ Available denoising methods:
 	# Visualize denoising effect
 	cl.plot_denoise(index=0)
 
+
+.. figure:: ../figs/denoise.png
+   :align: center
+
+   An air traffic control recording before and after spectral denoising, plotted with ``cl.plot_denoise()``.
 
 Examples can be found here: :func:`clustaudio.clustaudio.clustaudio.denoise`
 
@@ -650,6 +665,12 @@ Optimized Clusters
 	cl.dendrogram();
 
 
+.. figure:: ../figs/dendrogram_audio.png
+   :align: center
+
+   Dendrogram of the example clips in the Cluster Evaluation section. The horizontal line is the cut-off that results in four clusters.
+
+
 Force to K clusters
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -792,6 +813,11 @@ clustaudio has various plotting functionalities designed for audio visualization
     * **plot_separation**: Visualize foreground/background separation results
     * **plot_denoise**: Compare original and denoised audio
     * **plot_statistics**: Comprehensive cluster statistics and distributions
+
+.. figure:: ../figs/cluster_waveforms.png
+   :align: center
+
+   Waveforms of the first four audio files in each cluster, plotted with ``cl.plot()``.
 
 **Example: Comprehensive Audio Visualization**
 
