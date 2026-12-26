@@ -14,6 +14,11 @@ It is computed by:
  * Extracting typically 13-40 coefficients (default: 13)
  * Computing mean and standard deviation statistics over time
 
+.. figure:: ../figs/audio_features.png
+   :align: center
+
+   Waveform, mel-spectrogram, and chromagram of a siren (top) and a barking dog (bottom). MFCC features summarize the mel-spectrogram, and chroma features summarize the chromagram.
+
 MFCCs are particularly effective for:
  * Speech and voice analysis (speaker identification, emotion recognition)
  * Music analysis (genre classification, similarity detection)

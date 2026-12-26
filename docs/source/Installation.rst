@@ -250,7 +250,7 @@ After installation, see the Examples section for usage tutorials, or try the qui
    # Plot results
    cl.plot_statistics()
 
-For more examples, see: :ref:`Examples`
+For more examples, see: :doc:`core_functions`
 
 
 .. include:: add_bottom.add
