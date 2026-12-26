@@ -2806,10 +2806,8 @@ def import_example(data='atc', n=10, freq=440, duration=1.0, sr=22050, amplitude
     >>> atc_files = import_example(data='atc')
     >>> various_files = import_example(data='various')
     """
-    if os.path.isdir(r'./tests/audio/'):
-        audiodir = r'./tests/audio/'
-    elif os.path.isdir(r'./clustaudio/tests/audio/'):
-        audiodir = r'./clustaudio/tests/audio/'
+    # The example files are part of the package
+    audiodir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tests', 'audio')
 
     if (data=='wave'):
         # Generate n random sine waves with random freq, amplitude, phase
