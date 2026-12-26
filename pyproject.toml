@@ -99,7 +99,10 @@ Documentation = "https://erdogant.github.io/clustaudio"
 
 [tool.setuptools]
 packages = ["clustaudio"]
-include-package-data = true
+include-package-data = false
+
+[tool.setuptools.package-data]
+clustaudio = ["tests/audio/*/*.wav"]
 
 [tool.setuptools.dynamic]
 version = { attr = "clustaudio.__version__" }
