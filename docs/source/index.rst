@@ -7,7 +7,7 @@ clustaudio's documentation!
 	`Medium Blog: Unsupervised Audio Clustering Guide <https://towardsdatascience.com/unsupervised-audio-clustering-guide>`_
 
 
-.. |fig1| image:: ../figs/schematic_overview_audio.png
+.. |fig1| image:: ../figs/schematic_overview.png
 
 .. table::
    :align: center

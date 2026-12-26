@@ -174,7 +174,8 @@ class TestEmbedding:
         np.testing.assert_array_equal(cl.results['xycoord'], coords)
 
     def test_pca_embedding(self):
-        mock_features = np.random.randn(12, 6)
+        # Fixed seed: the number of components (95% explained variance) depends on the data
+        mock_features = np.random.default_rng(0).standard_normal((12, 6))
 
         cl = Clustaudio(embedding='pca', verbose='warning')
         cl.results['feat'] = mock_features
