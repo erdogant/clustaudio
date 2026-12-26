@@ -1,4 +1,13 @@
-# clustaudio
+<div align="center">
+
+<a href="https://github.com/erdogant/clustaudio">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erdogant/clustaudio/main/docs/figs/logo.png">
+    <img src="https://raw.githubusercontent.com/erdogant/clustaudio/main/docs/figs/logo.png" alt="pixmotion" width="75">
+  </picture>
+</a>
+
+**Cluster audio fragments, and bring them to life.**
 
 [![Python](https://img.shields.io/pypi/pyversions/clustaudio)](https://img.shields.io/pypi/pyversions/clustaudio)
 [![Pypi](https://img.shields.io/pypi/v/clustaudio)](https://pypi.org/project/clustaudio/)
@@ -15,12 +24,13 @@
 [![Colab](https://colab.research.google.com/assets/colab-badge.svg?logo=github%20sponsors)](https://erdogant.github.io/clustaudio/pages/html/Documentation.html#colab-notebook)
 [![Donate](https://img.shields.io/badge/Support%20this%20project-grey.svg?logo=github%20sponsors)](https://erdogant.github.io/clustaudio/pages/html/Documentation.html#)
 
-<div>
-<a href="https://erdogant.github.io/clustaudio/"><img src="https://github.com/erdogant/clustaudio/blob/main/docs/figs/logo.png" width="75" align="left" /></a>
-clustaudio is a Python library to detect natural groups or clusters of audio files. Multiple steps are pipelined where audio files are processed, acoustic features extracted, and the clusters evaluated across the feature space.
+Clustaudio is a Python library to detect natural groups or clusters of audio files. Multiple steps are pipelined where audio files are processed, acoustic features extracted, and the clusters evaluated across the feature space.
 The optimal number of clusters is determined using methods such as *silhouette, dbindex, and derivatives* in combination with clustering methods, such as *agglomerative, kmeans, dbscan and hdbscan*.
 clustaudio allows you to determine the most robust clustering by efficiently searching across the parameters and by evaluating the clusters.
-Besides clustering of audio, the ``clustaudio`` library can also find the most similar audio files for a new, unseen sample, denoise noisy recordings, separate foreground from background, and extract voice segments. ⭐️Star it if you like it⭐️
+Besides clustering of audio, the ``clustaudio`` library can also find the most similar audio files for a new, unseen sample, denoise noisy recordings, separate foreground from background, and extract voice segments. The logic is similar to that of <a href="https://github.com/erdogant/clusttext">clusttext</a> and <a href="https://github.com/erdogant/clustimage">clustaudio</a>. 
+
+⭐️Star it if you like it⭐️
+
 </div>
 
 ---
