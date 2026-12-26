@@ -61,7 +61,7 @@ extensions = [
     "sphinx.ext.napoleon",
 	"sphinx.ext.intersphinx",
 	"sphinx.ext.autosectionlabel",
-	"rst2pdf.pdfbuilder",
+	# "rst2pdf.pdfbuilder",
 ]
 
 napoleon_google_docstring = False
@@ -105,5 +105,3 @@ html_static_path = ['_static']
 html_css_files = ['css/custom.css',]
 
 # html_sidebars = { '**': ['globaltoc.html', 'relations.html', 'carbon_ads.html', 'sourcelink.html', 'searchbox.html'] }
-
-

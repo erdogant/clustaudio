@@ -101,10 +101,6 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save_and_Load.html">Save and Load</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Examples.html">Examples</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="clustaudio.clustaudio.html">API References</a></li>
@@ -152,13 +148,13 @@ The clustering approaches can be set to <em>agglomerative</em>, <em>kmeans</em>,
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize with MFCC features</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Load audio files</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 
 <span class="c1"># Or use your own audio collection</span>
-<span class="c1"># pathnames = &#39;/path/to/audio/files/&#39;</span>
+<span class="c1"># pathnames = '/path/to/audio/files/'</span>
 </pre></div>
 </div>
 </section>
@@ -170,10 +166,10 @@ The silhouette approach is thus a sample-wise approach, which means that for eac
 If many points have a low or negative value, then the clustering configuration may have too many or too few clusters.
 The silhouette can be calculated with any distance metric, such as the Euclidean distance or the Manhattan distance.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Feature extraction and cluster evaluation</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">)</span>
 
 <span class="c1"># Or cluster using different (evaluation) method after initial fit</span>
-<span class="c1"># labels = cl.cluster(evaluate=&#39;silhouette&#39;, cluster=&#39;agglomerative&#39;, cluster_space=&#39;high&#39;)</span>
+<span class="c1"># labels = cl.cluster(evaluate='silhouette', cluster='agglomerative', cluster_space='high')</span>
 
 <span class="c1"># Plot the cluster evaluation</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
@@ -206,13 +202,13 @@ Note that the cluster evaluation is performed on the high-dimensional feature sp
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize for music analysis</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc-spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc-spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 
 <span class="c1"># Load music library</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span>
-    <span class="s1">&#39;/music/library/&#39;</span><span class="p">,</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span>
+    <span class="s1">'/music/library/'</span><span class="p">,</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span>
     <span class="n">min_clust</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
     <span class="n">max_clust</span><span class="o">=</span><span class="mi">15</span>
 <span class="p">)</span>
@@ -223,7 +219,7 @@ Note that the cluster evaluation is performed on the high-dimensional feature sp
 <span class="c1"># Scatter with audio point details</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">dotsize</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2"> genres/moods&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2"> genres/moods"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -243,7 +239,7 @@ The lower the value, the tighter the clusters and the separation between cluster
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># After the fit_transform you can directly try some other approaches for clustering</span>
 <span class="c1"># without doing the preprocessing steps.</span>
 <span class="c1"># Cluster differently using directly the extracted features.</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;dbindex&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="s1">'dbindex'</span><span class="p">)</span>
 
 <span class="c1"># Scatter</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
@@ -260,29 +256,29 @@ The lower the value, the tighter the clusters and the separation between cluster
 </tr>
 </tbody>
 </table>
-<p>The DBindex scores lower gradually and may stop at the maximum search space limit (default: 25 clusters). The search space can be altered using <code class="docutils literal notranslate"><span class="pre">min_clust</span></code> and <code class="docutils literal notranslate"><span class="pre">max_clust</span></code> in the function <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.fit_transform" title="clustaudio.clustaudio.clustaudio.fit_transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.fit_transform()</span></code></a>.
+<p>The DBindex scores lower gradually and may stop at the maximum search space limit (default: 25 clusters). The search space can be altered using <code class="docutils literal notranslate"><span class="pre">min_clust</span></code> and <code class="docutils literal notranslate"><span class="pre">max_clust</span></code> in the function <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.fit_transform()</span></code>.
 Note that the cluster evaluation is performed on the high-dimensional feature space (MFCC, spectral, or combined features). For illustration purposes, the 2D t-SNE space is shown coloured on the detected cluster-labels.</p>
 <p><strong>Example with podcast speaker clustering:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">vad</span>
 
 <span class="c1"># Initialize for speech</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
 
 <span class="c1"># Extract voice segments</span>
-<span class="n">segments</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_voice_segments</span><span class="p">(</span><span class="s1">&#39;podcast.wav&#39;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;webrtcvad&#39;</span><span class="p">)</span>
+<span class="n">segments</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_voice_segments</span><span class="p">(</span><span class="s1">'podcast.wav'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'webrtcvad'</span><span class="p">)</span>
 
 <span class="c1"># Cluster speakers using DBindex</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span>
-    <span class="n">segments</span><span class="p">[</span><span class="s1">&#39;pathnames_segments&#39;</span><span class="p">],</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;dbindex&#39;</span><span class="p">,</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span>
+    <span class="n">segments</span><span class="p">[</span><span class="s1">'pathnames_segments'</span><span class="p">],</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'dbindex'</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span>
     <span class="n">min_clust</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">max_clust</span><span class="o">=</span><span class="mi">10</span>
 <span class="p">)</span>
 
 <span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Detected </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2"> speakers&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Detected </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2"> speakers"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -300,7 +296,7 @@ This works especially well when having samples which contain clusters of similar
 </dd>
 </dl>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Feature extraction and cluster evaluation on the low-dimensional space</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;dbscan&#39;</span><span class="p">,</span> <span class="n">cluster_space</span><span class="o">=</span><span class="s1">&#39;low&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="s1">'dbscan'</span><span class="p">,</span> <span class="n">cluster_space</span><span class="o">=</span><span class="s1">'low'</span><span class="p">)</span>
 
 <span class="c1"># Scatter</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
@@ -328,25 +324,25 @@ This works especially well when having samples which contain clusters of similar
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize with spectral features (good for environmental sounds)</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Load environmental recordings</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/environmental_sounds/&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/environmental_sounds/'</span><span class="p">)</span>
 
 <span class="c1"># Cluster using DBSCAN on low-dimensional space</span>
 <span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;dbscan&#39;</span><span class="p">,</span>
-    <span class="n">cluster_space</span><span class="o">=</span><span class="s1">&#39;low&#39;</span><span class="p">,</span>
-    <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;euclidean&#39;</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'dbscan'</span><span class="p">,</span>
+    <span class="n">cluster_space</span><span class="o">=</span><span class="s1">'low'</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s1">'euclidean'</span>
 <span class="p">)</span>
 
 <span class="c1"># DBSCAN assigns label -1 to noise/outliers</span>
 <span class="n">n_clusters</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">labels</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">]))</span>
 <span class="n">n_noise</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">labels</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="n">n_clusters</span><span class="si">}</span><span class="s2"> sound categories&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="n">n_noise</span><span class="si">}</span><span class="s2"> outlier/noise files&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="n">n_clusters</span><span class="si">}</span><span class="s2"> sound categories"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="n">n_noise</span><span class="si">}</span><span class="s2"> outlier/noise files"</span><span class="p">)</span>
 
 <span class="c1"># Visualize</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
@@ -375,30 +371,30 @@ This works especially well when having samples which contain clusters of similar
 </dl>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc-spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/audio/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;wav&#39;</span><span class="p">,</span> <span class="s1">&#39;mp3&#39;</span><span class="p">])</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc-spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/audio/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'wav'</span><span class="p">,</span> <span class="s1">'mp3'</span><span class="p">])</span>
 
 <span class="c1"># Extract features and compute embedding</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># Cluster in high-dimensional space (recommended)</span>
 <span class="n">labels_high</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">cluster_space</span><span class="o">=</span><span class="s1">&#39;high&#39;</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">cluster_space</span><span class="o">=</span><span class="s1">'high'</span><span class="p">,</span>
     <span class="n">min_clust</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
     <span class="n">max_clust</span><span class="o">=</span><span class="mi">20</span>
 <span class="p">)</span>
 
 <span class="c1"># Or cluster in low-dimensional space (useful for DBSCAN)</span>
 <span class="n">labels_low</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;dbscan&#39;</span><span class="p">,</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">cluster_space</span><span class="o">=</span><span class="s1">&#39;low&#39;</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'dbscan'</span><span class="p">,</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">cluster_space</span><span class="o">=</span><span class="s1">'low'</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;High-dim clustering: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels_high</span><span class="p">))</span><span class="si">}</span><span class="s2"> clusters&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Low-dim clustering: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels_low</span><span class="p">))</span><span class="si">}</span><span class="s2"> clusters&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"High-dim clustering: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels_high</span><span class="p">))</span><span class="si">}</span><span class="s2"> clusters"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Low-dim clustering: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels_low</span><span class="p">))</span><span class="si">}</span><span class="s2"> clusters"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -408,25 +404,25 @@ This works especially well when having samples which contain clusters of similar
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cosine similarity (good for MFCC and spectral features)</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span>
     <span class="n">pathnames</span><span class="p">,</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;cosine&#39;</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s1">'cosine'</span>
 <span class="p">)</span>
 
 <span class="c1"># Euclidean distance (general purpose)</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span>
     <span class="n">pathnames</span><span class="p">,</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;euclidean&#39;</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s1">'euclidean'</span>
 <span class="p">)</span>
 
 <span class="c1"># Manhattan distance (robust to outliers)</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span>
     <span class="n">pathnames</span><span class="p">,</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;manhattan&#39;</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s1">'manhattan'</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -447,55 +443,55 @@ This works especially well when having samples which contain clusters of similar
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="c1"># Initialize for speech (16kHz for radio)</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Get ATC files</span>
-<span class="n">atc_files</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/ATC_recordings/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;wav&#39;</span><span class="p">,</span> <span class="s1">&#39;mp3&#39;</span><span class="p">])</span>
+<span class="n">atc_files</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/ATC_recordings/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'wav'</span><span class="p">,</span> <span class="s1">'mp3'</span><span class="p">])</span>
 
 <span class="c1"># Enhance noisy audio</span>
-<span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span><span class="n">atc_files</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;aggressive&#39;</span><span class="p">)</span>
+<span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span><span class="n">atc_files</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'aggressive'</span><span class="p">)</span>
 
 <span class="c1"># Separate voice from noise</span>
 <span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span>
-    <span class="n">enhanced</span><span class="p">[</span><span class="s1">&#39;pathnames_enhanced&#39;</span><span class="p">],</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral_masking&#39;</span>
+    <span class="n">enhanced</span><span class="p">[</span><span class="s1">'pathnames_enhanced'</span><span class="p">],</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'spectral_masking'</span>
 <span class="p">)</span>
 
 <span class="c1"># Extract voice segments</span>
 <span class="n">segments</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">batch_extract_voice_segments</span><span class="p">(</span>
-    <span class="n">separated</span><span class="p">[</span><span class="s1">&#39;pathnames_foreground&#39;</span><span class="p">],</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;energy&#39;</span>
+    <span class="n">separated</span><span class="p">[</span><span class="s1">'pathnames_foreground'</span><span class="p">],</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'energy'</span>
 <span class="p">)</span>
 
 <span class="c1"># Collect all segments</span>
 <span class="n">pathnames_voice</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">p</span> <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">segments</span>
-    <span class="k">if</span> <span class="n">seg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;pathnames_segments&quot;</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s2">&quot;pathnames_segments&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">seg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pathnames_segments"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s2">"pathnames_segments"</span><span class="p">]</span>
 <span class="p">]</span>
 
 <span class="c1"># Cluster with evaluation</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span>
     <span class="n">pathnames_voice</span><span class="p">,</span>
-    <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span>
-    <span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span>
-    <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;cosine&#39;</span><span class="p">,</span>
+    <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span>
+    <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s1">'cosine'</span><span class="p">,</span>
     <span class="n">min_clust</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
     <span class="n">max_clust</span><span class="o">=</span><span class="mi">20</span>
 <span class="p">)</span>
 
 <span class="c1"># View results</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;xycoord&#39;</span><span class="p">])</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'xycoord'</span><span class="p">])</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">dotsize</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 
 <span class="c1"># Analyze clusters</span>
-<span class="n">n_clusters</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Found </span><span class="si">{</span><span class="n">n_clusters</span><span class="si">}</span><span class="s2"> voice groups (speakers/controllers)&quot;</span><span class="p">)</span>
+<span class="n">n_clusters</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Found </span><span class="si">{</span><span class="n">n_clusters</span><span class="si">}</span><span class="s2"> voice groups (speakers/controllers)"</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">):</span>
-    <span class="n">count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">label</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Cluster </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> segments&quot;</span><span class="p">)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]</span> <span class="o">==</span> <span class="n">label</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Cluster </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> segments"</span><span class="p">)</span>
 </pre></div>
 </div>
 <hr>

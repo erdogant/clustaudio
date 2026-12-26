@@ -101,10 +101,6 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save_and_Load.html">Save and Load</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Examples.html">Examples</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="clustaudio.clustaudio.html">API References</a></li>
@@ -172,12 +168,22 @@ Additional advantages of <code class="docutils literal notranslate"><span class=
 <section id="schematic-overview">
 <h1>Schematic overview<a class="headerlink" href="#schematic-overview" title="Link to this heading"></a></h1>
 <p>The schematic overview of the audio clustering approach is as follows:</p>
-<figure class="align-default" id="id2">
-<span id="id1"></span><img alt="../figs/schematic_overview_audio.png" src="../figs/schematic_overview_audio.png" />
-<figcaption>
-<p><span class="caption-text">Audio processing pipeline: Audio files → Preprocessing (resample, mono, normalize) → Feature Extraction (MFCC, Spectral, Chroma) → Optional Denoising/Separation → Embedding (t-SNE/UMAP) → Clustering (evaluate optimal k) → Results (labels, visualization, organization)</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
-</figcaption>
+<figure class="align-default" id="id1">
+<img alt="_images/schematic_overview.png" src="_images/schematic_overview.png" />
 </figure>
+<p>The blue boxes show the steps that are performed by <code class="docutils literal notranslate"><span class="pre">fit_transform()</span></code>, the yellow box is an optional step that you run beforehand, and the green boxes show what can be done with the results:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Audio files</strong>: The input is a directory, a list of files, or audio arrays.</p></li>
+<li><p><strong>Clean up (optional)</strong>: Create cleaned audio files with <code class="docutils literal notranslate"><span class="pre">denoise()</span></code>, <code class="docutils literal notranslate"><span class="pre">separate_foreground_background()</span></code>, <code class="docutils literal notranslate"><span class="pre">extract_voice_segments()</span></code> or <code class="docutils literal notranslate"><span class="pre">enhance_atc_audio()</span></code>, and use these as input for <code class="docutils literal notranslate"><span class="pre">fit_transform()</span></code>.</p></li>
+<li><p><strong>Pre-processing</strong>: The audio is resampled, converted to mono, and normalized. Trimming the silence is optional.</p></li>
+<li><p><strong>Features</strong>: Each audio file is converted into numbers with <em>mfcc, spectral, chroma, mfcc-spectral, tempogram, mel-spectrogram</em> or <em>metadata</em>.</p></li>
+<li><p><strong>Embedding</strong>: The features are reduced to coordinates with t-SNE (2D) or PCA (the components that explain 95% of the variance). The coordinates are used for plotting and to find the center of each cluster.</p></li>
+<li><p><strong>Clusters</strong>: The optimal number of clusters is determined on the features, or on the embedding with <code class="docutils literal notranslate"><span class="pre">cluster_space='low'</span></code>.</p></li>
+<li><p><strong>Unique</strong>: The audio file that is closest to the center of each cluster is selected.</p></li>
+<li><p><strong>Explore, find and organize</strong>: Plot the clusters, find similar audio files with <code class="docutils literal notranslate"><span class="pre">find()</span></code>, and create a playlist per cluster with <code class="docutils literal notranslate"><span class="pre">create_playlist()</span></code>.</p></li>
+</ul>
+</div></blockquote>
 <hr>
 <center>
         <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>

@@ -110,10 +110,6 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save_and_Load.html">Save and Load</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Examples.html">Examples</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="clustaudio.clustaudio.html">API References</a></li>
@@ -267,8 +263,8 @@
 <p><strong>Example 1: Music Library Clustering</strong> (1000 songs, ~3 minutes each)</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc-spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/music_library/&#39;</span><span class="p">,</span> <span class="n">min_clust</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc-spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/music_library/'</span><span class="p">,</span> <span class="n">min_clust</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
 
 <span class="c1"># Approximate timing breakdown:</span>
 <span class="c1"># - Load 30 sec from 1000 songs: ~20 seconds</span>
@@ -283,19 +279,19 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">vad</span>
 
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
 
 <span class="c1"># Full ATC workflow timing:</span>
-<span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span><span class="n">pathnames</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;aggressive&#39;</span><span class="p">)</span>
+<span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span><span class="n">pathnames</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'aggressive'</span><span class="p">)</span>
 <span class="c1"># ~20 seconds for 100 files</span>
 
-<span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span><span class="n">enhanced</span><span class="p">[</span><span class="s1">&#39;pathnames_enhanced&#39;</span><span class="p">])</span>
+<span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span><span class="n">enhanced</span><span class="p">[</span><span class="s1">'pathnames_enhanced'</span><span class="p">])</span>
 <span class="c1"># ~30 seconds for 100 files</span>
 
-<span class="n">segments</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">batch_extract_voice_segments</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">&#39;pathnames_foreground&#39;</span><span class="p">])</span>
+<span class="n">segments</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">batch_extract_voice_segments</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">'pathnames_foreground'</span><span class="p">])</span>
 <span class="c1"># ~15 seconds for 100 files</span>
 
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">([</span><span class="n">p</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">segments</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s1">&#39;pathnames_segments&#39;</span><span class="p">]])</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">([</span><span class="n">p</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">segments</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s1">'pathnames_segments'</span><span class="p">]])</span>
 <span class="c1"># ~40 seconds for ~500 segments</span>
 
 <span class="c1"># Total: ~105 seconds for complete ATC workflow</span>
@@ -305,8 +301,8 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fingerprint</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">listdir</span>
 
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/audio_library/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;mp3&#39;</span><span class="p">,</span> <span class="s1">&#39;wav&#39;</span><span class="p">,</span> <span class="s1">&#39;flac&#39;</span><span class="p">])</span>
-<span class="n">fps</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">batch_compute_fingerprints</span><span class="p">(</span><span class="n">pathnames</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;chroma_hash&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/audio_library/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'mp3'</span><span class="p">,</span> <span class="s1">'wav'</span><span class="p">,</span> <span class="s1">'flac'</span><span class="p">])</span>
+<span class="n">fps</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">batch_compute_fingerprints</span><span class="p">(</span><span class="n">pathnames</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'chroma_hash'</span><span class="p">)</span>
 <span class="c1"># ~2-3 minutes for 5000 files</span>
 
 <span class="n">duplicates</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">find_duplicates</span><span class="p">(</span><span class="n">fps</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
@@ -402,35 +398,35 @@
 <h2>Optimization Tips<a class="headerlink" href="#optimization-tips" title="Link to this heading"></a></h2>
 <p><strong>For Large Datasets (1000+ files)</strong>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Limit duration</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 
 <span class="c1"># 2. Use lower sample rate for speech</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>  <span class="c1"># Good for speech/podcasts</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>  <span class="c1"># Good for speech/podcasts</span>
 
 <span class="c1"># 3. Process in batches</span>
-<span class="n">files</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/large_collection/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;wav&#39;</span><span class="p">,</span> <span class="s1">&#39;mp3&#39;</span><span class="p">])</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/large_collection/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'wav'</span><span class="p">,</span> <span class="s1">'mp3'</span><span class="p">])</span>
 <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">500</span>
 
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">),</span> <span class="n">batch_size</span><span class="p">):</span>
         <span class="n">batch</span> <span class="o">=</span> <span class="n">files</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">batch_size</span><span class="p">]</span>
         <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
-        <span class="n">cl</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;batch_</span><span class="si">{</span><span class="n">i</span><span class="o">//</span><span class="n">batch_size</span><span class="si">}</span><span class="s1">.pkl&#39;</span><span class="p">)</span>
+        <span class="n">cl</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s1">'batch_</span><span class="si">{</span><span class="n">i</span><span class="o">//</span><span class="n">batch_size</span><span class="si">}</span><span class="s1">.pkl'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>For Low-Spec Systems</strong>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use lighter configuration</span>
 <span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span>
-        <span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral&#39;</span><span class="p">,</span>      <span class="c1"># Fewer features than MFCC</span>
+        <span class="n">method</span><span class="o">=</span><span class="s1">'spectral'</span><span class="p">,</span>      <span class="c1"># Fewer features than MFCC</span>
         <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">,</span>               <span class="c1"># Lower sample rate</span>
         <span class="n">duration</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>            <span class="c1"># Short duration</span>
-        <span class="n">params_spectral</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;n_fft&#39;</span><span class="p">:</span> <span class="mi">1024</span><span class="p">}</span>  <span class="c1"># Smaller FFT</span>
+        <span class="n">params_spectral</span><span class="o">=</span><span class="p">{</span><span class="s1">'n_fft'</span><span class="p">:</span> <span class="mi">1024</span><span class="p">}</span>  <span class="c1"># Smaller FFT</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>For Maximum Speed</strong>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fastest possible clustering</span>
 <span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span>
-        <span class="n">method</span><span class="o">=</span><span class="s1">&#39;metadata&#39;</span><span class="p">,</span>      <span class="c1"># Instant (no audio processing)</span>
+        <span class="n">method</span><span class="o">=</span><span class="s1">'metadata'</span><span class="p">,</span>      <span class="c1"># Instant (no audio processing)</span>
         <span class="n">sr</span><span class="o">=</span><span class="mi">8000</span>                 <span class="c1"># Lowest usable sample rate</span>
 <span class="p">)</span>
 

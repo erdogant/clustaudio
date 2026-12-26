@@ -101,10 +101,6 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save_and_Load.html">Save and Load</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Examples.html">Examples</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="clustaudio.clustaudio.html">API References</a></li>
@@ -160,13 +156,13 @@ It is computed by:</p>
 </dd>
 </dl>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize with MFCC and 13 coefficients (default)</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">params_mfcc</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;n_mfcc&#39;</span><span class="p">:</span> <span class="mi">13</span><span class="p">})</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">params_mfcc</span><span class="o">=</span><span class="p">{</span><span class="s1">'n_mfcc'</span><span class="p">:</span> <span class="mi">13</span><span class="p">})</span>
 
 <span class="c1"># Use 20 coefficients for more detailed representation</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">params_mfcc</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;n_mfcc&#39;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">&#39;n_mels&#39;</span><span class="p">:</span> <span class="mi">128</span><span class="p">})</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">params_mfcc</span><span class="o">=</span><span class="p">{</span><span class="s1">'n_mfcc'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">'n_mels'</span><span class="p">:</span> <span class="mi">128</span><span class="p">})</span>
 
 <span class="c1"># Load example audio data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 
 <span class="c1"># Import audio files</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
@@ -175,13 +171,13 @@ It is computed by:</p>
 <span class="n">Xfeat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_feat</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 
 <span class="c1"># Alternatively, the features are also stored in the results dict</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;feat&#39;</span><span class="p">]</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'feat'</span><span class="p">]</span>
 
 <span class="c1"># Alternatively, the features are also stored in the results dict using the run-at-once function.</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># Extracted MFCC features</span>
-<span class="n">results</span><span class="p">[</span><span class="s1">&#39;feat&#39;</span><span class="p">]</span>
+<span class="n">results</span><span class="p">[</span><span class="s1">'feat'</span><span class="p">]</span>
 </pre></div>
 </div>
 <p><strong>MFCC Parameters:</strong></p>
@@ -198,20 +194,20 @@ It is computed by:</p>
 </div></blockquote>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Advanced MFCC configuration</span>
 <span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span>
     <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span>  <span class="c1"># Sample rate</span>
     <span class="n">params_mfcc</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;n_mfcc&#39;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>      <span class="c1"># More coefficients for detail</span>
-        <span class="s1">&#39;n_fft&#39;</span><span class="p">:</span> <span class="mi">2048</span><span class="p">,</span>     <span class="c1"># FFT window size</span>
-        <span class="s1">&#39;hop_length&#39;</span><span class="p">:</span> <span class="mi">512</span><span class="p">,</span> <span class="c1"># Frame hop</span>
-        <span class="s1">&#39;n_mels&#39;</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>     <span class="c1"># Mel bands</span>
-        <span class="s1">&#39;fmin&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>         <span class="c1"># Min frequency</span>
-        <span class="s1">&#39;fmax&#39;</span><span class="p">:</span> <span class="mi">8000</span>       <span class="c1"># Max frequency (useful for speech)</span>
+        <span class="s1">'n_mfcc'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>      <span class="c1"># More coefficients for detail</span>
+        <span class="s1">'n_fft'</span><span class="p">:</span> <span class="mi">2048</span><span class="p">,</span>     <span class="c1"># FFT window size</span>
+        <span class="s1">'hop_length'</span><span class="p">:</span> <span class="mi">512</span><span class="p">,</span> <span class="c1"># Frame hop</span>
+        <span class="s1">'n_mels'</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>     <span class="c1"># Mel bands</span>
+        <span class="s1">'fmin'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>         <span class="c1"># Min frequency</span>
+        <span class="s1">'fmax'</span><span class="p">:</span> <span class="mi">8000</span>       <span class="c1"># Max frequency (useful for speech)</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
 <span class="c1"># Load and cluster</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/path/to/audio/files/&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/path/to/audio/files/'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -239,17 +235,17 @@ In <code class="docutils literal notranslate"><span class="pre">clustaudio</span
 </dd>
 </dl>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize with spectral features</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Load example audio data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;environmental_sounds&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'environmental_sounds'</span><span class="p">)</span>
 
 <span class="c1"># Extract spectral features</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># The features contain: centroid, rolloff, contrast, bandwidth, ZCR, RMS</span>
 <span class="c1"># Each with mean and std statistics = 12 features total</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Feature shape: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;feat&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Feature shape: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'feat'</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Spectral Parameters:</strong></p>
@@ -281,16 +277,16 @@ These features are particularly useful for music analysis where harmonic and mel
 </dd>
 </dl>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize with chroma features</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;chroma&#39;</span><span class="p">,</span> <span class="n">params_chroma</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;n_chroma&#39;</span><span class="p">:</span> <span class="mi">12</span><span class="p">})</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'chroma'</span><span class="p">,</span> <span class="n">params_chroma</span><span class="o">=</span><span class="p">{</span><span class="s1">'n_chroma'</span><span class="p">:</span> <span class="mi">12</span><span class="p">})</span>
 
 <span class="c1"># Load music files</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/path/to/music/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;mp3&#39;</span><span class="p">,</span> <span class="s1">&#39;wav&#39;</span><span class="p">])</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/path/to/music/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'mp3'</span><span class="p">,</span> <span class="s1">'wav'</span><span class="p">])</span>
 
 <span class="c1"># Extract chroma features</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># Features include mean and std for each of 12 pitch classes = 24 features</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Chroma features: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;feat&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chroma features: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'feat'</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Chroma Parameters:</strong></p>
@@ -306,40 +302,40 @@ These features are particularly useful for music analysis where harmonic and mel
 <h1>Combined Features<a class="headerlink" href="#combined-features" title="Link to this heading"></a></h1>
 <p>For comprehensive audio analysis, <code class="docutils literal notranslate"><span class="pre">clustaudio</span></code> supports combining multiple feature types. The most effective combination is MFCC with spectral features, providing both cepstral and frequency-domain characteristics.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize with combined MFCC and spectral features</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc-spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc-spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># This extracts both MFCC (26 features: 13 coeffs × 2 stats)</span>
 <span class="c1"># and spectral (12 features: 6 types × 2 stats)</span>
 <span class="c1"># Total: 38 features</span>
 
 <span class="c1"># Load and cluster</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/path/to/audio/&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/path/to/audio/'</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Combined features: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;feat&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Combined features: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'feat'</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="c1"># Output: (n_files, 38)</span>
 </pre></div>
 </div>
 <p>Another example combining MFCC with chroma:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize with MFCC</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Load audio</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/music/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;mp3&#39;</span><span class="p">,</span> <span class="s1">&#39;flac&#39;</span><span class="p">])</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/music/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'mp3'</span><span class="p">,</span> <span class="s1">'flac'</span><span class="p">])</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># Extract MFCC</span>
-<span class="n">mfcc_feat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_mfcc</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="s1">&#39;audio&#39;</span><span class="p">])</span>
+<span class="n">mfcc_feat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_mfcc</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="s1">'audio'</span><span class="p">])</span>
 
 <span class="c1"># Extract chroma</span>
-<span class="n">chroma_feat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_chroma</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="s1">&#39;audio&#39;</span><span class="p">])</span>
+<span class="n">chroma_feat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_chroma</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="s1">'audio'</span><span class="p">])</span>
 
 <span class="c1"># Combine manually</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">combined_feat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">mfcc_feat</span><span class="p">,</span> <span class="n">chroma_feat</span><span class="p">])</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;MFCC shape: </span><span class="si">{</span><span class="n">mfcc_feat</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Chroma shape: </span><span class="si">{</span><span class="n">chroma_feat</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Combined shape: </span><span class="si">{</span><span class="n">combined_feat</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MFCC shape: </span><span class="si">{</span><span class="n">mfcc_feat</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chroma shape: </span><span class="si">{</span><span class="n">chroma_feat</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Combined shape: </span><span class="si">{</span><span class="n">combined_feat</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -367,12 +363,12 @@ These features are particularly useful for music analysis where harmonic and mel
 <span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">listdir</span>
 
 <span class="c1"># Get audio files</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/music_library/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;mp3&#39;</span><span class="p">,</span> <span class="s1">&#39;flac&#39;</span><span class="p">,</span> <span class="s1">&#39;wav&#39;</span><span class="p">])</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/music_library/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'mp3'</span><span class="p">,</span> <span class="s1">'flac'</span><span class="p">,</span> <span class="s1">'wav'</span><span class="p">])</span>
 
 <span class="c1"># Compute fingerprints for all files</span>
 <span class="n">fps</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">batch_compute_fingerprints</span><span class="p">(</span>
     <span class="n">pathnames</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;chroma_hash&#39;</span>  <span class="c1"># or &#39;chromaprint&#39; if installed</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'chroma_hash'</span>  <span class="c1"># or 'chromaprint' if installed</span>
 <span class="p">)</span>
 
 <span class="c1"># Find duplicates (threshold: 0 = exact, 1 = very different)</span>
@@ -380,27 +376,27 @@ These features are particularly useful for music analysis where harmonic and mel
 
 <span class="c1"># Review duplicate groups</span>
 <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">duplicates</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Duplicates found:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Duplicates found:"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">group</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - </span><span class="si">{</span><span class="n">pathnames</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">pathnames</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Comparing specific files:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fingerprint</span>
 
 <span class="c1"># Compute fingerprints</span>
-<span class="n">fp1</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compute_fingerprint</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="s1">&#39;song1.mp3&#39;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;chroma_hash&#39;</span><span class="p">)</span>
-<span class="n">fp2</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compute_fingerprint</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="s1">&#39;song2.mp3&#39;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;chroma_hash&#39;</span><span class="p">)</span>
+<span class="n">fp1</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compute_fingerprint</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="s1">'song1.mp3'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'chroma_hash'</span><span class="p">)</span>
+<span class="n">fp2</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compute_fingerprint</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="s1">'song2.mp3'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'chroma_hash'</span><span class="p">)</span>
 
 <span class="c1"># Compare (returns similarity score: 0 = identical, 1 = very different)</span>
-<span class="n">similarity</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compare_fingerprints</span><span class="p">(</span><span class="n">fp1</span><span class="p">,</span> <span class="n">fp2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;hamming&#39;</span><span class="p">)</span>
+<span class="n">similarity</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compare_fingerprints</span><span class="p">(</span><span class="n">fp1</span><span class="p">,</span> <span class="n">fp2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'hamming'</span><span class="p">)</span>
 
 <span class="k">if</span> <span class="n">similarity</span> <span class="o">&lt;</span> <span class="mf">0.1</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Files are duplicates or very similar&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Files are duplicates or very similar"</span><span class="p">)</span>
 <span class="k">elif</span> <span class="n">similarity</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Files are similar (possibly cover or remix)&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Files are similar (possibly cover or remix)"</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Files are different&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Files are different"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Integration with clustering:</strong></p>
@@ -409,11 +405,11 @@ These features are particularly useful for music analysis where harmonic and mel
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="c1"># Compute fingerprints</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/music/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;mp3&#39;</span><span class="p">])</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/music/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'mp3'</span><span class="p">])</span>
 <span class="n">fps</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">batch_compute_fingerprints</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># Compute distance matrix for clustering</span>
-<span class="n">dist_matrix</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compute_fingerprint_matrix</span><span class="p">(</span><span class="n">fps</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;hamming&#39;</span><span class="p">)</span>
+<span class="n">dist_matrix</span> <span class="o">=</span> <span class="n">fingerprint</span><span class="o">.</span><span class="n">compute_fingerprint_matrix</span><span class="p">(</span><span class="n">fps</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'hamming'</span><span class="p">)</span>
 
 <span class="c1"># Use with clusteval for clustering</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clusteval</span><span class="w"> </span><span class="kn">import</span> <span class="n">clusteval</span>
@@ -445,11 +441,11 @@ These features are particularly useful for music analysis where harmonic and mel
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">metadata</span>
 
 <span class="c1"># Extract metadata from a single file</span>
-<span class="n">meta</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">extract_metadata</span><span class="p">(</span><span class="s1">&#39;song.mp3&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Artist: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;artist&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Album: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;album&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Genre: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;genre&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Duration: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">&#39;duration&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> seconds&quot;</span><span class="p">)</span>
+<span class="n">meta</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">extract_metadata</span><span class="p">(</span><span class="s1">'song.mp3'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Artist: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'artist'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Album: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'album'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Genre: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'genre'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Duration: </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Batch metadata extraction:</strong></p>
@@ -457,19 +453,19 @@ These features are particularly useful for music analysis where harmonic and mel
 <span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">listdir</span>
 
 <span class="c1"># Get all audio files</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;/music/&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;mp3&#39;</span><span class="p">,</span> <span class="s1">&#39;flac&#39;</span><span class="p">,</span> <span class="s1">&#39;ogg&#39;</span><span class="p">,</span> <span class="s1">&#39;m4a&#39;</span><span class="p">])</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'/music/'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'mp3'</span><span class="p">,</span> <span class="s1">'flac'</span><span class="p">,</span> <span class="s1">'ogg'</span><span class="p">,</span> <span class="s1">'m4a'</span><span class="p">])</span>
 
 <span class="c1"># Extract metadata from all files</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">extract_metadata_batch</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># View results</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;filename&#39;</span><span class="p">,</span> <span class="s1">&#39;artist&#39;</span><span class="p">,</span> <span class="s1">&#39;album&#39;</span><span class="p">,</span> <span class="s1">&#39;genre&#39;</span><span class="p">,</span> <span class="s1">&#39;year&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">'filename'</span><span class="p">,</span> <span class="s1">'artist'</span><span class="p">,</span> <span class="s1">'album'</span><span class="p">,</span> <span class="s1">'genre'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
 <span class="c1"># Check metadata coverage</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Metadata coverage:&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Artist: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;artist&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Album: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;album&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Genre: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;genre&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Metadata coverage:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Artist: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'artist'</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Album: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'album'</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Genre: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'genre'</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Clustering by metadata:</strong></p>
@@ -481,28 +477,28 @@ These features are particularly useful for music analysis where harmonic and mel
 <span class="c1"># Cluster by artist and album</span>
 <span class="n">labels</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">cluster_by_metadata</span><span class="p">(</span>
     <span class="n">df</span><span class="p">,</span>
-    <span class="n">cluster_by</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;artist&#39;</span><span class="p">,</span> <span class="s1">&#39;album&#39;</span><span class="p">],</span>
+    <span class="n">cluster_by</span><span class="o">=</span><span class="p">[</span><span class="s1">'artist'</span><span class="p">,</span> <span class="s1">'album'</span><span class="p">],</span>
     <span class="n">similarity_threshold</span><span class="o">=</span><span class="mf">0.8</span>
 <span class="p">)</span>
 
 <span class="c1"># View clusters</span>
 <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">):</span>
     <span class="n">cluster_files</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">labels</span> <span class="o">==</span> <span class="n">label</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Cluster </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">cluster_files</span><span class="p">[[</span><span class="s1">&#39;artist&#39;</span><span class="p">,</span> <span class="s1">&#39;album&#39;</span><span class="p">,</span> <span class="s1">&#39;filename&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Cluster </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cluster_files</span><span class="p">[[</span><span class="s1">'artist'</span><span class="p">,</span> <span class="s1">'album'</span><span class="p">,</span> <span class="s1">'filename'</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </pre></div>
 </div>
 <p><strong>Integration with main class:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize with metadata method</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;metadata&#39;</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'metadata'</span><span class="p">)</span>
 
 <span class="c1"># Automatically clusters by artist/album/genre</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/music_library/&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/music_library/'</span><span class="p">)</span>
 
 <span class="c1"># Results contain cluster labels based on metadata</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2"> groups&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2"> groups"</span><span class="p">)</span>
 
 <span class="c1"># Organize files</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">move_to_dir</span><span class="p">(</span><span class="n">create_playlists</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -521,7 +517,7 @@ These features are particularly useful for music analysis where harmonic and mel
 <span class="n">features</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">create_metadata_features</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">encode_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Use with clustaudio</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">)</span>  <span class="c1"># Or any method</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">)</span>  <span class="c1"># Or any method</span>
 
 <span class="c1"># Use metadata features directly</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">min_clust</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
@@ -604,37 +600,37 @@ These features are particularly useful for music analysis where harmonic and mel
 <span class="kn">import</span><span class="w"> </span><span class="nn">vad</span>
 
 <span class="c1"># Initialize for speech (16kHz typical for radio)</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
 
 <span class="c1"># Step 1: Enhance noisy ATC audio</span>
 <span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span>
     <span class="n">pathnames</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;aggressive&#39;</span>  <span class="c1"># &#39;light&#39;, &#39;moderate&#39;, or &#39;aggressive&#39;</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'aggressive'</span>  <span class="c1"># 'light', 'moderate', or 'aggressive'</span>
 <span class="p">)</span>
 
 <span class="c1"># Step 2: Separate voice from noise</span>
 <span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span>
-    <span class="n">enhanced</span><span class="p">[</span><span class="s1">&#39;pathnames_enhanced&#39;</span><span class="p">],</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral_masking&#39;</span>
+    <span class="n">enhanced</span><span class="p">[</span><span class="s1">'pathnames_enhanced'</span><span class="p">],</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'spectral_masking'</span>
 <span class="p">)</span>
 
 <span class="c1"># Step 3: Extract voice segments</span>
 <span class="n">segments</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">batch_extract_voice_segments</span><span class="p">(</span>
-    <span class="n">separated</span><span class="p">[</span><span class="s1">&#39;pathnames_foreground&#39;</span><span class="p">],</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;energy&#39;</span>
+    <span class="n">separated</span><span class="p">[</span><span class="s1">'pathnames_foreground'</span><span class="p">],</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'energy'</span>
 <span class="p">)</span>
 
 <span class="c1"># Step 4: Cluster voice segments</span>
 <span class="n">pathnames_voice</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">p</span> <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">segments</span>
-    <span class="k">if</span> <span class="n">seg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;pathnames_segments&quot;</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s2">&quot;pathnames_segments&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">seg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pathnames_segments"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s2">"pathnames_segments"</span><span class="p">]</span>
 <span class="p">]</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames_voice</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Clustered </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pathnames_voice</span><span class="p">)</span><span class="si">}</span><span class="s2"> voice segments&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2"> speaker/controller groups&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Clustered </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pathnames_voice</span><span class="p">)</span><span class="si">}</span><span class="s2"> voice segments"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2"> speaker/controller groups"</span><span class="p">)</span>
 </pre></div>
 </div>
 <hr>

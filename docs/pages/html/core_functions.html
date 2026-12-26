@@ -128,10 +128,6 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save_and_Load.html">Save and Load</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Examples.html">Examples</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="clustaudio.clustaudio.html">API References</a></li>
@@ -186,7 +182,7 @@ Many of the functionalities are written in a generic manner which allows to be u
 <p>The <em>fit_transform</em> function allows to detect natural groups or clusters of audio files. It works using a multi-step process of pre-processing, extracting the features, and evaluating the optimal number of clusters across the feature space.
 The optimal number of clusters are determined using well known methods such as <em>silhouette, dbindex, and derivatives</em> in combination with clustering methods, such as <em>agglomerative, kmeans, dbscan and hdbscan</em>.
 Based on the clustering results, the unique audio samples are also gathered.</p>
-<p>Examples can be found here: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.fit_transform" title="clustaudio.clustaudio.clustaudio.fit_transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.fit_transform()</span></code></a></p>
+<p>Examples can be found here: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.fit_transform()</span></code></p>
 <p>The fit_transform contains 4 core functionalities that can also be used separately which provides more control:</p>
 <blockquote>
 <div><ul class="simple">
@@ -199,7 +195,7 @@ Based on the clustering results, the unique audio samples are also gathered.</p>
 </section>
 <section id="import-data">
 <h2>import_data<a class="headerlink" href="#import-data" title="Link to this heading"></a></h2>
-<p>The input for the <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.import_data" title="clustaudio.clustaudio.clustaudio.import_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.import_data()</span></code></a> can have multiple forms; path to directory, list of strings and array-like input.
+<p>The input for the <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.import_data()</span></code> can have multiple forms; path to directory, list of strings and array-like input.
 The following steps are used for which the parameters need to be set during initialization:</p>
 <blockquote>
 <div><ol class="arabic simple">
@@ -211,20 +207,20 @@ The following steps are used for which the parameters need to be set during init
 </ol>
 </div></blockquote>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 <span class="c1"># Import data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 <span class="c1"># Check whether it is dir, list of files or array-like</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys([&#39;audio&#39;, &#39;feat&#39;, &#39;xycoord&#39;, &#39;pathnames&#39;, &#39;labels&#39;, &#39;filenames&#39;, &#39;sample_rates&#39;, &#39;durations&#39;])</span>
+<span class="c1"># dict_keys(['audio', 'feat', 'xycoord', 'pathnames', 'labels', 'filenames', 'sample_rates', 'durations'])</span>
 <span class="c1"># Note that only the keys audio, pathnames, filenames, sample_rates, and durations are filled.</span>
 </pre></div>
 </div>
 </section>
 <section id="extract-feat">
 <h2>extract_feat<a class="headerlink" href="#extract-feat" title="Link to this heading"></a></h2>
-<p>Extracting of features is performed in the <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.extract_feat" title="clustaudio.clustaudio.clustaudio.extract_feat"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_feat()</span></code></a> function.
+<p>Extracting of features is performed in the <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_feat()</span></code> function.
 There are different options to extract features from audio files as listed below. Note that these settings need to be set during initialization.</p>
 <blockquote>
 <div><ul class="simple">
@@ -240,27 +236,27 @@ There are different options to extract features from audio files as listed below
 </ul>
 </div></blockquote>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 <span class="c1"># Import data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 <span class="c1"># Check whether it is dir, list of files or array-like</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 <span class="c1"># Extract features using method</span>
 <span class="n">Xfeat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_feat</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys([&#39;audio&#39;, &#39;feat&#39;, &#39;xycoord&#39;, &#39;pathnames&#39;, &#39;labels&#39;, &#39;filenames&#39;, &#39;sample_rates&#39;, &#39;durations&#39;])</span>
-<span class="c1"># At this point, the key: &#39;feat&#39; is filled.</span>
+<span class="c1"># dict_keys(['audio', 'feat', 'xycoord', 'pathnames', 'labels', 'filenames', 'sample_rates', 'durations'])</span>
+<span class="c1"># At this point, the key: 'feat' is filled.</span>
 </pre></div>
 </div>
 </section>
 <section id="embedding">
 <h2>embedding<a class="headerlink" href="#embedding" title="Link to this heading"></a></h2>
-<p>The embedding is performed using t-SNE in the <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.embedding" title="clustaudio.clustaudio.clustaudio.embedding"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.embedding()</span></code></a> function.
+<p>The embedding is performed using t-SNE in the <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.embedding()</span></code> function.
 The coordinates are used for visualization purposes only. However, when setting the <code class="docutils literal notranslate"><span class="pre">cluster_space</span></code> parameter to ‘low’ in the <code class="docutils literal notranslate"><span class="pre">cluster</span></code> function, the clustering will be performed in the low-dimensional t-SNE space.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 <span class="c1"># Import data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 <span class="c1"># Check whether it is dir, list of files or array-like</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 <span class="c1"># Extract features using method</span>
@@ -268,8 +264,8 @@ The coordinates are used for visualization purposes only. However, when setting 
 <span class="c1"># Embedding using t-SNE</span>
 <span class="n">xycoord</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">Xfeat</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys([&#39;audio&#39;, &#39;feat&#39;, &#39;xycoord&#39;, &#39;pathnames&#39;, &#39;labels&#39;, &#39;filenames&#39;, &#39;sample_rates&#39;, &#39;durations&#39;])</span>
-<span class="c1"># At this point, the key: &#39;xycoord&#39; is filled.</span>
+<span class="c1"># dict_keys(['audio', 'feat', 'xycoord', 'pathnames', 'labels', 'filenames', 'sample_rates', 'durations'])</span>
+<span class="c1"># At this point, the key: 'xycoord' is filled.</span>
 </pre></div>
 </div>
 </section>
@@ -280,9 +276,9 @@ The optimal number of clusters are determined using well known methods such as <
 This function can be run after the <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code> function to solely optimize the clustering results or try-out different evaluation approaches without repeatedly performing all the steps of preprocessing.
 Besides changing evaluation methods and metrics, it is also possible to cluster on the low-embedded feature space. This can be done by setting the parameter <code class="docutils literal notranslate"><span class="pre">cluster_space='low'</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 <span class="c1"># Import data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 <span class="c1"># Check whether it is dir, list of files or array-like</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 <span class="c1"># Extract features using method</span>
@@ -290,13 +286,13 @@ Besides changing evaluation methods and metrics, it is also possible to cluster 
 <span class="c1"># Embedding using t-SNE</span>
 <span class="n">xycoord</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">Xfeat</span><span class="p">)</span>
 <span class="c1"># Cluster</span>
-<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">cluster</span><span class="o">=</span><span class="s1">&#39;agglomerative&#39;</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="s1">&#39;silhouette&#39;</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">&#39;cosine&#39;</span><span class="p">,</span> <span class="n">linkage</span><span class="o">=</span><span class="s1">&#39;ward&#39;</span><span class="p">,</span> <span class="n">min_clust</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">cluster_space</span><span class="o">=</span><span class="s1">&#39;high&#39;</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s1">'cosine'</span><span class="p">,</span> <span class="n">linkage</span><span class="o">=</span><span class="s1">'ward'</span><span class="p">,</span> <span class="n">min_clust</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">cluster_space</span><span class="o">=</span><span class="s1">'high'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys([&#39;audio&#39;, &#39;feat&#39;, &#39;xycoord&#39;, &#39;pathnames&#39;, &#39;labels&#39;, &#39;filenames&#39;, &#39;sample_rates&#39;, &#39;durations&#39;])</span>
-<span class="c1"># At this point, the key: &#39;labels&#39; is filled.</span>
+<span class="c1"># dict_keys(['audio', 'feat', 'xycoord', 'pathnames', 'labels', 'filenames', 'sample_rates', 'durations'])</span>
+<span class="c1"># At this point, the key: 'labels' is filled.</span>
 </pre></div>
 </div>
-<p>More examples can also be found here: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.cluster" title="clustaudio.clustaudio.clustaudio.cluster"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.cluster()</span></code></a></p>
+<p>More examples can also be found here: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.cluster()</span></code></p>
 </section>
 <section id="extract-voice-segments">
 <h2>extract_voice_segments<a class="headerlink" href="#extract-voice-segments" title="Link to this heading"></a></h2>
@@ -315,12 +311,12 @@ Voice segments are detected using energy-based methods, librosa onset detection,
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
 
 <span class="c1"># Extract voice segments from a podcast</span>
 <span class="n">segments</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_voice_segments</span><span class="p">(</span>
-    <span class="s1">&#39;podcast.wav&#39;</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;webrtcvad&#39;</span><span class="p">,</span>  <span class="c1"># or &#39;energy&#39; or &#39;librosa&#39;</span>
+    <span class="s1">'podcast.wav'</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'webrtcvad'</span><span class="p">,</span>  <span class="c1"># or 'energy' or 'librosa'</span>
     <span class="n">min_segment_duration</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
     <span class="n">energy_threshold</span><span class="o">=</span><span class="mf">0.02</span>
 <span class="p">)</span>
@@ -331,13 +327,13 @@ Voice segments are detected using energy-based methods, librosa onset detection,
 <span class="c1"># - durations: Duration of each segment</span>
 
 <span class="c1"># Now cluster the voice segments</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="s1">&#39;pathnames_segments&#39;</span><span class="p">])</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="s1">'pathnames_segments'</span><span class="p">])</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Extracted </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="s1">&#39;pathnames_segments&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> voice segments&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2"> speaker clusters&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Extracted </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="s1">'pathnames_segments'</span><span class="p">])</span><span class="si">}</span><span class="s2"> voice segments"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2"> speaker clusters"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Examples can be found here: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.extract_voice_segments" title="clustaudio.clustaudio.clustaudio.extract_voice_segments"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_voice_segments()</span></code></a></p>
+<p>Examples can be found here: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_voice_segments()</span></code></p>
 </section>
 <section id="separate-foreground-background">
 <h2>separate_foreground_background<a class="headerlink" href="#separate-foreground-background" title="Link to this heading"></a></h2>
@@ -347,12 +343,12 @@ This is particularly useful for noisy communications like ATC (Air Traffic Contr
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
 
 <span class="c1"># Separate foreground/background</span>
 <span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span>
-    <span class="s1">&#39;noisy_communication.wav&#39;</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral_masking&#39;</span><span class="p">,</span>  <span class="c1"># or &#39;harmonic_percussive&#39;, &#39;nmf&#39;, &#39;wiener&#39;</span>
+    <span class="s1">'noisy_communication.wav'</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'spectral_masking'</span><span class="p">,</span>  <span class="c1"># or 'harmonic_percussive', 'nmf', 'wiener'</span>
     <span class="n">denoise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">save_both</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
@@ -363,17 +359,17 @@ This is particularly useful for noisy communications like ATC (Air Traffic Contr
 <span class="c1"># - snr_db: Signal-to-noise ratio improvements</span>
 
 <span class="c1"># Cluster foreground (voice)</span>
-<span class="n">voice_results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">&#39;pathnames_foreground&#39;</span><span class="p">])</span>
+<span class="n">voice_results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">'pathnames_foreground'</span><span class="p">])</span>
 
 <span class="c1"># Cluster background (noise types)</span>
-<span class="n">noise_results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">&#39;pathnames_background&#39;</span><span class="p">])</span>
+<span class="n">noise_results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">'pathnames_background'</span><span class="p">])</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Voice clusters: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">voice_results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Noise types: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">noise_results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Average SNR improvement: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">&#39;snr_db&#39;</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> dB&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Voice clusters: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">voice_results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Noise types: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">noise_results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Average SNR improvement: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">'snr_db'</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> dB"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Examples can be found here: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.separate_foreground_background" title="clustaudio.clustaudio.clustaudio.separate_foreground_background"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.separate_foreground_background()</span></code></a></p>
+<p>Examples can be found here: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.separate_foreground_background()</span></code></p>
 </section>
 <section id="denoise">
 <h2>denoise<a class="headerlink" href="#denoise" title="Link to this heading"></a></h2>
@@ -392,25 +388,25 @@ This is useful for cleaning up noisy recordings before clustering or analysis.</
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Denoise audio files</span>
 <span class="n">denoised</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">denoise</span><span class="p">(</span>
     <span class="n">pathnames</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral&#39;</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'spectral'</span><span class="p">,</span>
     <span class="n">stationary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># For non-stationary noise</span>
     <span class="n">save_denoised</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">output_dir</span><span class="o">=</span><span class="s1">&#39;denoised_audio/&#39;</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s1">'denoised_audio/'</span>
 <span class="p">)</span>
 
 <span class="c1"># Cluster denoised audio</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">denoised</span><span class="p">[</span><span class="s1">&#39;pathnames_denoised&#39;</span><span class="p">])</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">denoised</span><span class="p">[</span><span class="s1">'pathnames_denoised'</span><span class="p">])</span>
 
 <span class="c1"># Visualize denoising effect</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">plot_denoise</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Examples can be found here: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.denoise" title="clustaudio.clustaudio.clustaudio.denoise"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.denoise()</span></code></a></p>
+<p>Examples can be found here: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.denoise()</span></code></p>
 </section>
 <section id="enhance-atc-audio">
 <h2>enhance_atc_audio<a class="headerlink" href="#enhance-atc-audio" title="Link to this heading"></a></h2>
@@ -428,39 +424,39 @@ This handles radio static, wind noise, engine noise, and low SNR conditions typi
 <span class="kn">import</span><span class="w"> </span><span class="nn">vad</span>
 
 <span class="c1"># Initialize for speech (16kHz typical for radio)</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
 
 <span class="c1"># Step 1: Enhance noisy ATC audio</span>
 <span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span>
-    <span class="s1">&#39;./ATC_recordings/&#39;</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;aggressive&#39;</span>
+    <span class="s1">'./ATC_recordings/'</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'aggressive'</span>
 <span class="p">)</span>
 
 <span class="c1"># Step 2: Separate foreground/background</span>
 <span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span>
-    <span class="n">enhanced</span><span class="p">[</span><span class="s1">&#39;pathnames_enhanced&#39;</span><span class="p">],</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;spectral_masking&#39;</span>
+    <span class="n">enhanced</span><span class="p">[</span><span class="s1">'pathnames_enhanced'</span><span class="p">],</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'spectral_masking'</span>
 <span class="p">)</span>
 
 <span class="c1"># Step 3: Extract voice segments</span>
 <span class="n">segments</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">batch_extract_voice_segments</span><span class="p">(</span>
-    <span class="n">separated</span><span class="p">[</span><span class="s1">&#39;pathnames_foreground&#39;</span><span class="p">],</span>
-    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;energy&#39;</span>
+    <span class="n">separated</span><span class="p">[</span><span class="s1">'pathnames_foreground'</span><span class="p">],</span>
+    <span class="n">method</span><span class="o">=</span><span class="s1">'energy'</span>
 <span class="p">)</span>
 
 <span class="c1"># Step 4: Cluster by speaker/airport/controller</span>
 <span class="n">pathnames</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">segments</span>
-            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s1">&#39;pathnames_segments&#39;</span><span class="p">]]</span>
+            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s1">'pathnames_segments'</span><span class="p">]]</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2"> ATC clusters&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span><span class="si">}</span><span class="s2"> ATC clusters"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Examples can be found here: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.enhance_atc_audio" title="clustaudio.clustaudio.clustaudio.enhance_atc_audio"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.enhance_atc_audio()</span></code></a></p>
+<p>Examples can be found here: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.enhance_atc_audio()</span></code></p>
 </section>
 <section id="find">
 <h2>find<a class="headerlink" href="#find" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">find</span></code> function <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.find" title="clustaudio.clustaudio.clustaudio.find"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.find()</span></code></a> allows to find audio files that are similar to the input audio.
+<p>The <code class="docutils literal notranslate"><span class="pre">find</span></code> function <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.find()</span></code> allows to find audio files that are similar to the input audio.
 Finding similar audio can be performed in two manners:</p>
 <blockquote>
 <div><ul class="simple">
@@ -481,10 +477,10 @@ Note that the metric can be changed in this function but this may lead to confus
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="c1"># Init with default settings</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Load example audio dataset</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 
 <span class="c1"># Cluster audio files</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
@@ -501,26 +497,26 @@ Note that the metric can be changed in this function but this may lead to confus
 
 <span class="c1"># Plot the probabilities</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">results_find</span><span class="p">[</span><span class="n">filename</span><span class="p">][</span><span class="s1">&#39;y_proba&#39;</span><span class="p">],</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">results_find</span><span class="p">[</span><span class="n">filename</span><span class="p">][</span><span class="s1">'y_proba'</span><span class="p">],</span><span class="s1">'.'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;samples&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;P-value&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'samples'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'P-value'</span><span class="p">)</span>
 
 <span class="c1"># Extract the cluster labels for the input audio</span>
-<span class="n">results_find</span><span class="p">[</span><span class="n">filename</span><span class="p">][</span><span class="s1">&#39;labels&#39;</span><span class="p">]</span>
+<span class="n">results_find</span><span class="p">[</span><span class="n">filename</span><span class="p">][</span><span class="s1">'labels'</span><span class="p">]</span>
 
 <span class="c1"># The majority of labels is for a specific cluster</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">results_find</span><span class="p">[</span><span class="n">filename</span><span class="p">][</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">results_find</span><span class="p">[</span><span class="n">filename</span><span class="p">][</span><span class="s1">'labels'</span><span class="p">]))</span>
 </pre></div>
 </div>
 <p><strong>Example to find similar audio files based on the pathname as input.</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Init with default settings</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc-spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc-spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Load example music collection</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 
 <span class="c1"># Cluster music files</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
@@ -533,47 +529,47 @@ Note that the metric can be changed in this function but this may lead to confus
 <span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
 
 <span class="c1"># Get similar audio files</span>
-<span class="n">similar_songs</span> <span class="o">=</span> <span class="n">results_find</span><span class="p">[</span><span class="n">pathnames</span><span class="p">[</span><span class="mi">10</span><span class="p">]][</span><span class="s1">&#39;y_pathnames&#39;</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">similar_songs</span><span class="p">)</span><span class="si">}</span><span class="s2"> similar songs&quot;</span><span class="p">)</span>
+<span class="n">similar_songs</span> <span class="o">=</span> <span class="n">results_find</span><span class="p">[</span><span class="n">pathnames</span><span class="p">[</span><span class="mi">10</span><span class="p">]][</span><span class="s1">'y_pathnames'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">similar_songs</span><span class="p">)</span><span class="si">}</span><span class="s2"> similar songs"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Example: Music Recommendation System</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc-spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc-spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Build music library index</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/music_library/&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/music_library/'</span><span class="p">)</span>
 
-<span class="c1"># Find songs similar to user&#39;s favorite</span>
-<span class="n">favorite_song</span> <span class="o">=</span> <span class="s1">&#39;my_favorite_track.mp3&#39;</span>
+<span class="c1"># Find songs similar to user's favorite</span>
+<span class="n">favorite_song</span> <span class="o">=</span> <span class="s1">'my_favorite_track.mp3'</span>
 <span class="n">similar</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">favorite_song</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
 
 <span class="c1"># Create recommendation playlist</span>
-<span class="n">recommendations</span> <span class="o">=</span> <span class="n">similar</span><span class="p">[</span><span class="n">favorite_song</span><span class="p">][</span><span class="s1">&#39;y_pathnames&#39;</span><span class="p">]</span>
+<span class="n">recommendations</span> <span class="o">=</span> <span class="n">similar</span><span class="p">[</span><span class="n">favorite_song</span><span class="p">][</span><span class="s1">'y_pathnames'</span><span class="p">]</span>
 
 <span class="c1"># Generate playlist</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">create_playlist</span><span class="p">(</span>
-    <span class="n">labels</span><span class="o">=</span><span class="n">similar</span><span class="p">[</span><span class="n">favorite_song</span><span class="p">][</span><span class="s1">&#39;labels&#39;</span><span class="p">],</span>
-    <span class="n">playlist_name</span><span class="o">=</span><span class="s1">&#39;recommendations&#39;</span><span class="p">,</span>
-    <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;m3u8&#39;</span>
+    <span class="n">labels</span><span class="o">=</span><span class="n">similar</span><span class="p">[</span><span class="n">favorite_song</span><span class="p">][</span><span class="s1">'labels'</span><span class="p">],</span>
+    <span class="n">playlist_name</span><span class="o">=</span><span class="s1">'recommendations'</span><span class="p">,</span>
+    <span class="nb">format</span><span class="o">=</span><span class="s1">'m3u8'</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>Examples can be found here: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.find" title="clustaudio.clustaudio.clustaudio.find"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.find()</span></code></a></p>
+<p>Examples can be found here: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.find()</span></code></p>
 </section>
 <section id="unique">
 <h2>unique<a class="headerlink" href="#unique" title="Link to this heading"></a></h2>
-<p>The unique audio samples can be computed using the unique <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.unique" title="clustaudio.clustaudio.clustaudio.unique"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.unique()</span></code></a> and are detected by first computing the center of the cluster, and then taking the audio file closest to the center.
+<p>The unique audio samples can be computed using the unique <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.unique()</span></code> and are detected by first computing the center of the cluster, and then taking the audio file closest to the center.
 Let’s demonstrate this by example with a music dataset.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Init with default settings</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Load example music collection</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 
 <span class="c1"># Find natural groups of audio files</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
@@ -585,14 +581,14 @@ Let’s demonstrate this by example with a music dataset.</p>
 <span class="n">cl</span><span class="o">.</span><span class="n">plot_unique</span><span class="p">(</span><span class="n">show_waveform</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Compute again with other metric if desired</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s1">&#39;cosine&#39;</span><span class="p">)</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s1">'cosine'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="preprocessing">
 <h1>Preprocessing<a class="headerlink" href="#preprocessing" title="Link to this heading"></a></h1>
-<p>Audio preprocessing is performed in the <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.audioread" title="clustaudio.clustaudio.clustaudio.audioread"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.audioread()</span></code></a> function and contains several functions to handle the import and preprocessing of audio files.
+<p>Audio preprocessing is performed in the <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.audioread()</span></code> function and contains several functions to handle the import and preprocessing of audio files.
 This function requires the full path to the audio file for which the first step is reading the audio and performing sample rate conversion.</p>
 <p>The pre-processing has 5 steps and are executed in this order:</p>
 <blockquote>
@@ -627,22 +623,22 @@ This function requires the full path to the audio file for which the first step 
 <span class="c1"># Init</span>
 <span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># Load example dataset</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 <span class="c1"># Preprocessing of the first audio file</span>
 <span class="n">audio</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">audioread</span><span class="p">(</span><span class="n">pathnames</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
 <span class="c1"># Plot waveform</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="n">librosa</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">waveshow</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">cl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;sr&#39;</span><span class="p">])</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Time (seconds)&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Amplitude&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Preprocessed Audio Waveform&#39;</span><span class="p">)</span>
+<span class="n">librosa</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">waveshow</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">cl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'sr'</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Time (seconds)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Amplitude'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Preprocessed Audio Waveform'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="output">
 <h1>Output<a class="headerlink" href="#output" title="Link to this heading"></a></h1>
-<p>The results obtained from the <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.fit_transform" title="clustaudio.clustaudio.clustaudio.fit_transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.fit_transform()</span></code></a> or <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.cluster" title="clustaudio.clustaudio.clustaudio.cluster"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.cluster()</span></code></a> is a dictionary containing the following keys:</p>
+<p>The results obtained from the <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.fit_transform()</span></code> or <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.cluster()</span></code> is a dictionary containing the following keys:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>*<span class="w">  </span>audio<span class="w">         </span>:<span class="w"> </span>Audio<span class="w"> </span>waveforms<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>preprocessed<span class="w"> </span>audio<span class="w"> </span>files
 *<span class="w">  </span>feat<span class="w">          </span>:<span class="w"> </span>Extracted<span class="w"> </span>features
 *<span class="w">  </span>xycoord<span class="w">       </span>:<span class="w"> </span>X<span class="w"> </span>and<span class="w"> </span>Y<span class="w"> </span>coordinates<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>embedding
@@ -657,9 +653,9 @@ This function requires the full path to the audio file for which the first step 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import library</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 <span class="c1"># Import data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 <span class="c1"># Cluster audio files</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 </pre></div>
@@ -668,24 +664,24 @@ This function requires the full path to the audio file for which the first step 
 <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 <span class="c1"># Which is the same as:</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys([&#39;audio&#39;, &#39;feat&#39;, &#39;xycoord&#39;, &#39;pathnames&#39;, &#39;labels&#39;, &#39;filenames&#39;, &#39;sample_rates&#39;, &#39;durations&#39;])</span>
+<span class="c1"># dict_keys(['audio', 'feat', 'xycoord', 'pathnames', 'labels', 'filenames', 'sample_rates', 'durations'])</span>
 </pre></div>
 </div>
 <p>Extract audio files that belong to a certain cluster and make some plots.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Extracting audio files that belong to cluster label=0:</span>
 <span class="n">label</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">Iloc</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]</span><span class="o">==</span><span class="n">label</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;pathnames&#39;</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">Iloc</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]</span><span class="o">==</span><span class="n">label</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'pathnames'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
 
 <span class="c1"># Extracting xy-coordinates for the scatterplot for cluster 0:</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="n">xycoord</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;xycoord&#39;</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">xycoord</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'xycoord'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xycoord</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">xycoord</span><span class="p">[:,</span><span class="mi">1</span><span class="p">])</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Cluster </span><span class="si">%.0d</span><span class="s1">&#39;</span> <span class="o">%</span><span class="n">label</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Cluster </span><span class="si">%.0d</span><span class="s1">'</span> <span class="o">%</span><span class="n">label</span><span class="p">)</span>
 
 <span class="c1"># Get audio for cluster 0:</span>
-<span class="n">audio_files</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;audio&#39;</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">audio_files</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'audio'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
 
 <span class="c1"># Plot waveforms for cluster 0:</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">librosa.display</span>
@@ -693,10 +689,10 @@ This function requires the full path to the audio file for which the first step 
     <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">:</span>  <span class="c1"># Limit to first 3 for demonstration</span>
         <span class="k">break</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-    <span class="n">librosa</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">waveshow</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">cl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">&#39;sr&#39;</span><span class="p">])</span>
+    <span class="n">librosa</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">waveshow</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">cl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'sr'</span><span class="p">])</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">pathname</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Time (seconds)&#39;</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Amplitude&#39;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Time (seconds)'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Amplitude'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -710,7 +706,7 @@ Examples can be found here: <code class="xref py py-func docutils literal notran
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import library</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cl</span>
 <span class="c1"># Download</span>
-<span class="n">audio_files</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">wget</span><span class="p">(</span><span class="s1">&#39;https://example.com/audio_dataset.zip&#39;</span><span class="p">,</span> <span class="s1">&#39;c://temp//audio_dataset.zip&#39;</span><span class="p">)</span>
+<span class="n">audio_files</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">wget</span><span class="p">(</span><span class="s1">'https://example.com/audio_dataset.zip'</span><span class="p">,</span> <span class="s1">'c://temp//audio_dataset.zip'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -721,7 +717,7 @@ Examples can be found here: <code class="xref py py-func docutils literal notran
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import library</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cl</span>
 <span class="c1"># Unzip to path</span>
-<span class="n">dirpath</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">unzip</span><span class="p">(</span><span class="s1">&#39;c://temp//audio_dataset.zip&#39;</span><span class="p">)</span>
+<span class="n">dirpath</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">unzip</span><span class="p">(</span><span class="s1">'c://temp//audio_dataset.zip'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -732,8 +728,8 @@ Examples can be found here: <a class="reference internal" href="clustaudio.clust
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import library</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">listdir</span>
 <span class="c1"># List audio files in directory</span>
-<span class="n">dirpath</span> <span class="o">=</span> <span class="s1">&#39;c://temp//audio_dataset&#39;</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="n">dirpath</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;wav&#39;</span><span class="p">,</span> <span class="s1">&#39;mp3&#39;</span><span class="p">,</span> <span class="s1">&#39;flac&#39;</span><span class="p">])</span>
+<span class="n">dirpath</span> <span class="o">=</span> <span class="s1">'c://temp//audio_dataset'</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="n">dirpath</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'wav'</span><span class="p">,</span> <span class="s1">'mp3'</span><span class="p">,</span> <span class="s1">'flac'</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
@@ -750,12 +746,12 @@ Examples can be found here: <a class="reference internal" href="clustaudio.clust
 <section id="extract-mfcc">
 <h2>extract_mfcc<a class="headerlink" href="#extract-mfcc" title="Link to this heading"></a></h2>
 <p>Mel-Frequency Cepstral Coefficients (MFCC) are the primary audio features used for clustering.
-Examples: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.extract_mfcc" title="clustaudio.clustaudio.clustaudio.extract_mfcc"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_mfcc()</span></code></a> More detailed explanation can be found in the <strong>Feature Extraction</strong> - <strong>MFCC</strong> section.</p>
+Examples: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_mfcc()</span></code> More detailed explanation can be found in the <strong>Feature Extraction</strong> - <strong>MFCC</strong> section.</p>
 </section>
 <section id="extract-spectral">
 <h2>extract_spectral<a class="headerlink" href="#extract-spectral" title="Link to this heading"></a></h2>
 <p>Spectral features capture timbral characteristics of audio.
-Examples: <a class="reference internal" href="clustaudio.clustaudio.html#clustaudio.clustaudio.clustaudio.extract_spectral" title="clustaudio.clustaudio.clustaudio.extract_spectral"><code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_spectral()</span></code></a> More detailed explanation can be found in the <strong>Feature Extraction</strong> - <strong>Spectral Features</strong> section.</p>
+Examples: <code class="xref py py-func docutils literal notranslate"><span class="pre">clustaudio.clustaudio.clustaudio.extract_spectral()</span></code> More detailed explanation can be found in the <strong>Feature Extraction</strong> - <strong>Spectral Features</strong> section.</p>
 </section>
 </section>
 <section id="merge-expand-clusters">
@@ -768,14 +764,14 @@ Examples: <a class="reference internal" href="clustaudio.clustaudio.html#clustau
 <span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Import data</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">&#39;music&#39;</span><span class="p">)</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_example</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s1">'music'</span><span class="p">)</span>
 <span class="c1"># Fit transform</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 <span class="c1"># Check number of clusters</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span>
 <span class="c1"># 9</span>
 
 <span class="c1"># Scatter</span>
@@ -792,7 +788,7 @@ Examples: <a class="reference internal" href="clustaudio.clustaudio.html#clustau
 <span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">min_clust</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 
 <span class="c1"># Check number of clusters</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span>
 <span class="c1"># 5</span>
 
 <span class="c1"># Scatter</span>
@@ -809,7 +805,7 @@ Examples: <a class="reference internal" href="clustaudio.clustaudio.html#clustau
 <span class="n">dendro_results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">dendrogram</span><span class="p">(</span><span class="n">max_d</span><span class="o">=</span><span class="mi">60000</span><span class="p">)</span>
 
 <span class="c1"># Check number of clusters</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]))</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]))</span>
 <span class="c1"># 3</span>
 
 <span class="c1"># Scatter</span>
@@ -821,22 +817,22 @@ Examples: <a class="reference internal" href="clustaudio.clustaudio.html#clustau
 <h2>Selection on the cluster labels<a class="headerlink" href="#selection-on-the-cluster-labels" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># All results are stored in cl.results</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
-<span class="p">[</span><span class="s1">&#39;audio&#39;</span><span class="p">,</span> <span class="s1">&#39;feat&#39;</span><span class="p">,</span> <span class="s1">&#39;xycoord&#39;</span><span class="p">,</span> <span class="s1">&#39;pathnames&#39;</span><span class="p">,</span> <span class="s1">&#39;labels&#39;</span><span class="p">,</span> <span class="s1">&#39;filenames&#39;</span><span class="p">,</span> <span class="s1">&#39;sample_rates&#39;</span><span class="p">,</span> <span class="s1">&#39;durations&#39;</span><span class="p">,</span> <span class="s1">&#39;predict&#39;</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'audio'</span><span class="p">,</span> <span class="s1">'feat'</span><span class="p">,</span> <span class="s1">'xycoord'</span><span class="p">,</span> <span class="s1">'pathnames'</span><span class="p">,</span> <span class="s1">'labels'</span><span class="p">,</span> <span class="s1">'filenames'</span><span class="p">,</span> <span class="s1">'sample_rates'</span><span class="p">,</span> <span class="s1">'durations'</span><span class="p">,</span> <span class="s1">'predict'</span><span class="p">]</span>
 
 <span class="c1"># The cluster labels are stored in labels</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]</span>
 
 <span class="c1"># Select cluster 0</span>
-<span class="n">Iloc</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">]</span><span class="o">==</span><span class="mi">0</span>
+<span class="n">Iloc</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]</span><span class="o">==</span><span class="mi">0</span>
 
 <span class="c1"># Select files for cluster 0</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;pathnames&#39;</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'pathnames'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
 
 <span class="c1"># Select filenames for cluster 0</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;filenames&#39;</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'filenames'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
 
 <span class="c1"># Select xy-coordinates for cluster 0</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;xycoord&#39;</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'xycoord'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -847,7 +843,7 @@ Examples: <a class="reference internal" href="clustaudio.clustaudio.html#clustau
 First perform the desired clustering approach and with the following steps it allows you to organize the audio files by physically moving them into subdirectories.</p>
 <p>Additionally, playlists can be automatically generated for each cluster.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Show the cluster labels</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;labels&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">])</span>
 
 <span class="c1"># Step 1. Use the plot function to determine what each cluster represents.</span>
 <span class="c1"># Do not plot cluster 0 (rest group), and only plot when a cluster contains 3 or more audio files.</span>
@@ -859,17 +855,17 @@ First perform the desired clustering approach and with the following steps it al
 <span class="c1"># cluster 0 might be rock music, cluster 1 might be jazz, cluster 2 might be classical</span>
 <span class="c1"># All audio files that are not in the specified clusters will remain untouched.</span>
 <span class="n">target_labels</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="mi">0</span><span class="p">:</span> <span class="s1">&#39;rock&#39;</span><span class="p">,</span>
-    <span class="mi">1</span><span class="p">:</span> <span class="s1">&#39;jazz&#39;</span><span class="p">,</span>
-    <span class="mi">2</span><span class="p">:</span> <span class="s1">&#39;classical&#39;</span><span class="p">,</span>
-    <span class="mi">3</span><span class="p">:</span> <span class="s1">&#39;electronic&#39;</span><span class="p">,</span>
+    <span class="mi">0</span><span class="p">:</span> <span class="s1">'rock'</span><span class="p">,</span>
+    <span class="mi">1</span><span class="p">:</span> <span class="s1">'jazz'</span><span class="p">,</span>
+    <span class="mi">2</span><span class="p">:</span> <span class="s1">'classical'</span><span class="p">,</span>
+    <span class="mi">3</span><span class="p">:</span> <span class="s1">'electronic'</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="c1"># Step 3. Move/copy the audio files to the specified directories using the cluster labels.</span>
 <span class="c1"># Also create playlists for each cluster</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">move_to_dir</span><span class="p">(</span>
     <span class="n">target_labels</span><span class="o">=</span><span class="n">target_labels</span><span class="p">,</span>
-    <span class="n">action</span><span class="o">=</span><span class="s1">&#39;copy&#39;</span><span class="p">,</span>  <span class="c1"># or &#39;move&#39;</span>
+    <span class="n">action</span><span class="o">=</span><span class="s1">'copy'</span><span class="p">,</span>  <span class="c1"># or 'move'</span>
     <span class="n">create_playlists</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 </pre></div>
@@ -879,23 +875,23 @@ First perform the desired clustering approach and with the following steps it al
 <span class="kn">import</span><span class="w"> </span><span class="nn">vad</span>
 
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">16000</span><span class="p">)</span>
 
 <span class="c1"># Process ATC recordings</span>
-<span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span><span class="s1">&#39;./ATC/&#39;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;aggressive&#39;</span><span class="p">)</span>
-<span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span><span class="n">enhanced</span><span class="p">[</span><span class="s1">&#39;pathnames_enhanced&#39;</span><span class="p">])</span>
-<span class="n">segments</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">batch_extract_voice_segments</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">&#39;pathnames_foreground&#39;</span><span class="p">])</span>
+<span class="n">enhanced</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">enhance_atc_audio</span><span class="p">(</span><span class="s1">'./ATC/'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'aggressive'</span><span class="p">)</span>
+<span class="n">separated</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">separate_foreground_background</span><span class="p">(</span><span class="n">enhanced</span><span class="p">[</span><span class="s1">'pathnames_enhanced'</span><span class="p">])</span>
+<span class="n">segments</span> <span class="o">=</span> <span class="n">vad</span><span class="o">.</span><span class="n">batch_extract_voice_segments</span><span class="p">(</span><span class="n">separated</span><span class="p">[</span><span class="s1">'pathnames_foreground'</span><span class="p">])</span>
 
 <span class="c1"># Cluster voice segments</span>
-<span class="n">pathnames</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">segments</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s1">&#39;pathnames_segments&#39;</span><span class="p">]]</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">segments</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">[</span><span class="s1">'pathnames_segments'</span><span class="p">]]</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pathnames</span><span class="p">)</span>
 
 <span class="c1"># Organize by identified clusters (controllers, airports, etc.)</span>
 <span class="n">target_labels</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="mi">0</span><span class="p">:</span> <span class="s1">&#39;tower_controllers&#39;</span><span class="p">,</span>
-    <span class="mi">1</span><span class="p">:</span> <span class="s1">&#39;pilot_transmissions&#39;</span><span class="p">,</span>
-    <span class="mi">2</span><span class="p">:</span> <span class="s1">&#39;ground_control&#39;</span><span class="p">,</span>
-    <span class="mi">3</span><span class="p">:</span> <span class="s1">&#39;approach_control&#39;</span><span class="p">,</span>
+    <span class="mi">0</span><span class="p">:</span> <span class="s1">'tower_controllers'</span><span class="p">,</span>
+    <span class="mi">1</span><span class="p">:</span> <span class="s1">'pilot_transmissions'</span><span class="p">,</span>
+    <span class="mi">2</span><span class="p">:</span> <span class="s1">'ground_control'</span><span class="p">,</span>
+    <span class="mi">3</span><span class="p">:</span> <span class="s1">'approach_control'</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="n">cl</span><span class="o">.</span><span class="n">move_to_dir</span><span class="p">(</span><span class="n">target_labels</span><span class="o">=</span><span class="n">target_labels</span><span class="p">,</span> <span class="n">create_playlists</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -921,8 +917,8 @@ First perform the desired clustering approach and with the following steps it al
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize and cluster</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc-spectral&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/music/&#39;</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc-spectral'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/music/'</span><span class="p">)</span>
 
 <span class="c1"># Plot waveforms for clusters</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">show_waveform</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_spectrogram</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -937,7 +933,7 @@ First perform the desired clustering approach and with the following steps it al
 <span class="n">cl</span><span class="o">.</span><span class="n">plot_statistics</span><span class="p">()</span>
 
 <span class="c1"># Find similar audio and visualize</span>
-<span class="n">similar</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;query_song.mp3&#39;</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">similar</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'query_song.mp3'</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">plot_find</span><span class="p">()</span>
 </pre></div>
 </div>

@@ -112,10 +112,6 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save_and_Load.html">Save and Load</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Examples.html">Examples</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="clustaudio.clustaudio.html">API References</a></li>
@@ -290,33 +286,33 @@ MP3 and other compressed formats may have slight quality degradation.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">clustaudio</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 
 <span class="c1"># Check if audio can be loaded</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="o">.</span><span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Installation successful!&quot;</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="o">.</span><span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Installation successful!"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>To check optional dependencies:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check librosa</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">librosa</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;librosa version: </span><span class="si">{</span><span class="n">librosa</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"librosa version: </span><span class="si">{</span><span class="n">librosa</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Check if advanced features are available</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">webrtcvad</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;WebRTC VAD available: Yes&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"WebRTC VAD available: Yes"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;WebRTC VAD available: No&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"WebRTC VAD available: No"</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">noisereduce</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Noisereduce available: Yes&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Noisereduce available: Yes"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Noisereduce available: No&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Noisereduce available: No"</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">mutagen</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mutagen (metadata) available: Yes&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Mutagen (metadata) available: Yes"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mutagen (metadata) available: No&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Mutagen (metadata) available: No"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -326,16 +322,16 @@ MP3 and other compressed formats may have slight quality degradation.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clustaudio</span><span class="w"> </span><span class="kn">import</span> <span class="n">clustaudio</span>
 
 <span class="c1"># Initialize</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;mfcc&#39;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">clustaudio</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'mfcc'</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="mi">22050</span><span class="p">)</span>
 
 <span class="c1"># Cluster audio files</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">&#39;/path/to/audio/files/&#39;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'/path/to/audio/files/'</span><span class="p">)</span>
 
 <span class="c1"># Plot results</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">plot_statistics</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>For more examples, see: <a class="reference internal" href="Examples.html#examples"><span class="std std-ref">Examples</span></a></p>
+<p>For more examples, see: <span class="xref std std-ref">Examples</span></p>
 <hr>
 <center>
         <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
