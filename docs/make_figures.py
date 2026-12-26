@@ -38,7 +38,7 @@ def schematic_overview():
     # Side steps above the main line: from the step at the left, to the step at the right
     _draw_box(ax, 1.3, 4.2, 'Clean up', 'optional: denoise,\nseparate, voice', '#FDF1D8', linestyle='--')
     _draw_side_arrows(ax, 1, 1.3, 3.6, linestyle='--')
-    _draw_box(ax, 7.8, 4.2, 'Embedding', 't-SNE or PCA,\n2D map for plots', '#DCE9F7')
+    _draw_box(ax, 7.8, 4.2, 'Embedding', 't-SNE or PCA,\ncoordinates for plots', '#DCE9F7')
     _draw_side_arrows(ax, 6.2, 7.8, 11.4)
 
     # One line from the last step to all results

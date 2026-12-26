@@ -51,8 +51,8 @@ The blue boxes show the steps that are performed by ``fit_transform()``, the yel
     * **Clean up (optional)**: Create cleaned audio files with ``denoise()``, ``separate_foreground_background()``, ``extract_voice_segments()`` or ``enhance_atc_audio()``, and use these as input for ``fit_transform()``.
     * **Pre-processing**: The audio is resampled, converted to mono, and normalized. Trimming the silence is optional.
     * **Features**: Each audio file is converted into numbers with *mfcc, spectral, chroma, mfcc-spectral, tempogram, mel-spectrogram* or *metadata*.
-    * **Embedding**: The features are reduced to a 2D map with t-SNE or PCA. The map is used for plotting and to find the center of each cluster.
-    * **Clusters**: The optimal number of clusters is determined on the features, or on the 2D map with ``cluster_space='low'``.
+    * **Embedding**: The features are reduced to coordinates with t-SNE (2D) or PCA (the components that explain 95% of the variance). The coordinates are used for plotting and to find the center of each cluster.
+    * **Clusters**: The optimal number of clusters is determined on the features, or on the embedding with ``cluster_space='low'``.
     * **Unique**: The audio file that is closest to the center of each cluster is selected.
     * **Explore, find and organize**: Plot the clusters, find similar audio files with ``find()``, and create a playlist per cluster with ``create_playlist()``.
 
