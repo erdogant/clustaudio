@@ -1,19 +1,29 @@
-"""Create the schematic overview of the documentation.
+"""Create the figures of the documentation.
 
-Run this script when the steps of clustaudio have changed, and build the documentation afterwards:
+Run this script when the steps or the plots of clustaudio have changed, and build the documentation afterwards:
 
     python docs/make_figures.py
 
-The figure is written to docs/figs, and is used by the README and the .rst files.
+The figures are written to docs/figs, and are used by the README and the .rst files.
+Except for the schematic overview, the figures are plots of clustaudio itself, on the audio files in clustaudio/tests/audio.
 """
 import os
+import sys
+import tempfile
 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import numpy as np
+import soundfile as sf
 from matplotlib.patches import FancyBboxPatch
 
-FIGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figs')
+DOCS = os.path.dirname(os.path.abspath(__file__))
+FIGS = os.path.join(DOCS, 'figs')
+AUDIO = os.path.join(os.path.dirname(DOCS), 'clustaudio', 'tests', 'audio')
+sys.path.insert(0, os.path.dirname(DOCS))
+from clustaudio import Clustaudio, listdir, visualization  # noqa: E402
+
 LINE = '#444444'
 ARROW = {'arrowstyle': '-|>', 'color': LINE, 'lw': 1.5, 'shrinkA': 0, 'shrinkB': 2}
 
@@ -55,6 +65,92 @@ def schematic_overview():
     plt.close(fig)
 
 
+def cluster_evaluation(pathnames):
+    """Plot the cluster evaluations of Cluster_Evaluation.rst, and the clusters of core_functions.rst."""
+    np.random.seed(42)
+    cl = Clustaudio(method='mfcc', sr=22050)
+    cl.fit_transform(pathnames, evaluate='silhouette', cluster='agglomerative')
+    _plot_evaluation(cl, 'audio_clusters.png', 'silhouette_tsne_audio.png')
+    _plot_silhouette(cl, 'audio_silhouette_detail.png')
+    # The plots of clusteval change the default font size
+    plt.rcdefaults()
+    plt.rcParams['font.size'] = 8
+    cl.plot(max_per_cluster=4, figsize=(18, 10))
+    _save('cluster_waveforms.png')
+    cl.clusteval.dendrogram(figsize=(15, 7), dpi=100)
+    _save('dendrogram_audio.png')
+
+    cl.cluster(evaluate='dbindex', cluster='agglomerative')
+    _plot_evaluation(cl, 'dbindex_audio.png', 'dbindex_tsne_audio.png')
+
+    cl.cluster(evaluate='silhouette', cluster='dbscan', cluster_space='low')
+    _plot_evaluation(cl, 'dbscan_audio.png', 'tsne_dbscan_audio.png')
+    _plot_silhouette(cl, 'silhouette_dbscan_audio.png')
+
+
+def audio_features():
+    """Plot the audio representations that the features are derived from."""
+    fig, axes = plt.subplots(2, 3, figsize=(18, 8))
+    for row, name in zip(axes, ['siren_1', 'dog_barking_1']):
+        pathname = os.path.join(AUDIO, 'various', name + '.wav')
+        visualization.plot_waveform(pathname, title=name + ': waveform', ax=row[0])
+        visualization.plot_spectrogram(pathname, title=name + ': mel-spectrogram', ax=row[1])
+        visualization.plot_chromagram(pathname, title=name + ': chromagram', ax=row[2])
+    fig.tight_layout()
+    _save('audio_features.png')
+
+
+def noisy_speech():
+    """Plot the voice segments, separation, and denoising of a radio recording."""
+    pathname = os.path.join(AUDIO, 'atc', 'ACCU-0agmXf.wav')
+    cl = Clustaudio(method='mfcc', sr=16000)
+    with tempfile.TemporaryDirectory() as tempdir:
+        segments = cl.extract_voice_segments(pathname, output_dir=tempdir, method='energy')
+        visualization.plot_vad_segments(pathname, segments['timestamps'][0], sr=16000)
+        _save('voice_segments.png')
+        cl.separate_foreground_background(pathname, output_dir=tempdir)
+        cl.plot_separation(index=0)
+        _save('separation.png')
+        cl.denoise(pathname, method='spectral', output_dir=tempdir)
+        cl.plot_denoise(index=0)
+        _save('denoise.png')
+
+
+def make_clips(savedir, seconds=0.5, max_clips=10, sr=22050):
+    """Cut every example recording in short clips, because the recordings are too few to evaluate clusters."""
+    cl = Clustaudio(sr=sr)
+    n = int(seconds * sr)
+    pathnames = []
+    for pathname in sorted(listdir(AUDIO)):
+        audio = cl.audioread(pathname)
+        clips = [audio[i:i + n] for i in range(0, len(audio) - n + 1, n)]
+        # Leave out the silent clips
+        clips = [clip for clip in clips if np.sqrt(np.mean(clip**2)) > 0.01][:max_clips]
+        name = os.path.splitext(os.path.basename(pathname))[0]
+        for i, clip in enumerate(clips):
+            pathnames.append(os.path.join(savedir, f'{name}_{i:02d}.wav'))
+            sf.write(pathnames[-1], clip, sr)
+    return pathnames
+
+
+def _plot_evaluation(cl, fname_score, fname_scatter):
+    cl.clusteval.plot(figsize=(12, 8))
+    _save(fname_score)
+    cl.clusteval.scatter(cl.results['xycoord'], s=150, figsize=(12, 8), fontsize=20)
+    _save(fname_scatter)
+
+
+def _plot_silhouette(cl, fname):
+    cl.clusteval.plot_silhouette(cl.results['xycoord'], dot_size=100)
+    _save(fname)
+
+
+def _save(fname):
+    """Save the last figure, and close all figures."""
+    plt.savefig(os.path.join(FIGS, fname), dpi=100, bbox_inches='tight', facecolor='white')
+    plt.close('all')
+
+
 def _draw_box(ax, x, y, title, text, color, linestyle='-'):
     ax.add_patch(FancyBboxPatch((x, y), 2, 1.2, boxstyle='round,pad=0,rounding_size=0.1', facecolor=color, edgecolor=LINE, linestyle=linestyle))
     ax.text(x + 1, y + 0.92, title, ha='center', va='center', fontsize=13, weight='bold')
@@ -74,3 +170,8 @@ if __name__ == '__main__':
     # The same font as in the figures of clusttext, if it is installed
     plt.rcParams['font.family'] = ['Inter', 'DejaVu Sans']
     schematic_overview()
+    plt.rcParams['font.family'] = ['DejaVu Sans']
+    audio_features()
+    noisy_speech()
+    with tempfile.TemporaryDirectory() as clipsdir:
+        cluster_evaluation(make_clips(clipsdir))
