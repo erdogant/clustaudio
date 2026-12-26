@@ -3,7 +3,7 @@
 <a href="https://github.com/erdogant/clustaudio">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erdogant/clustaudio/main/docs/figs/logo.png">
-    <img src="https://raw.githubusercontent.com/erdogant/clustaudio/main/docs/figs/logo.png" alt="pixmotion" width="75">
+    <img src="https://raw.githubusercontent.com/erdogant/clustaudio/main/docs/figs/logo.png" alt="clustaudio logo" width="200">
   </picture>
 </a>
 
