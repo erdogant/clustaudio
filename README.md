@@ -27,9 +27,7 @@
 Clustaudio is a Python library to detect natural groups or clusters of audio files. Multiple steps are pipelined where audio files are processed, acoustic features extracted, and the clusters evaluated across the feature space.
 The optimal number of clusters is determined using methods such as *silhouette, dbindex, and derivatives* in combination with clustering methods, such as *agglomerative, kmeans, dbscan and hdbscan*.
 clustaudio allows you to determine the most robust clustering by efficiently searching across the parameters and by evaluating the clusters.
-Besides clustering of audio, the ``clustaudio`` library can also find the most similar audio files for a new, unseen sample, denoise noisy recordings, separate foreground from background, and extract voice segments. The logic is similar to that of <a href="https://github.com/erdogant/clusttext">clusttext</a> and <a href="https://github.com/erdogant/clustimage">clustaudio</a>. 
-
-⭐️Star it if you like it⭐️
+Besides clustering of audio, the ``clustaudio`` library can also find the most similar audio files for a new, unseen sample, denoise noisy recordings, separate foreground from background, and extract voice segments. The logic is similar to that of <a href="https://github.com/erdogant/clusttext">clusttext</a> and <a href="https://github.com/erdogant/clustimage">clustaudio</a>. ⭐️Star it if you like it⭐️
 
 </div>
 
